@@ -203,16 +203,16 @@ module completions {
 
     # Start the minimal interactive interface
     export extern "opencode mini" [
-        --standalone          # Run with a private server instead of the background service
-        --server: string      # Connect to a server URL instead of the background service
-        --continue(-c)        # Continue the last session
-        --session(-s): string # Session ID to continue, or to create if it does not exist
-        --fork                # Fork the session when continuing
-        --replay              # Restore session history on resume and resize (disable with --no-replay)
-        --replay-limit: int   # Limit replay to the newest N messages (default: 200)
-        --model(-m): string   # Model to use in the format provider/model
-        --agent: string       # Agent to use
-        --prompt: string      # Prompt to use
+        --standalone                            # Run with a private server instead of the background service
+        --server: string                        # Connect to a server URL instead of the background service
+        --continue(-c)                          # Continue the last session
+        --session(-s): string@"sessions in pwd" # Session ID to continue, or to create if it does not exist
+        --fork                                  # Fork the session when continuing
+        --replay                                # Restore session history on resume and resize (disable with --no-replay)
+        --replay-limit: int                     # Limit replay to the newest N messages (default: 200)
+        --model(-m): string                     # Model to use in the format provider/model
+        --agent: string                         # Agent to use
+        --prompt: string                        # Prompt to use
     ]
 
     # Manage sessions
