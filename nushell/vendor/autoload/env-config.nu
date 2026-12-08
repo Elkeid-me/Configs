@@ -5,6 +5,13 @@ if (which ^rustup | is-not-empty) {
     }
 }
 
+if (which ^mix | is-not-empty) {
+    let parallel_deps: int = [1 ((sys cpu | length) // 2)] | math max
+    load-env {
+        MIX_OS_DEPS_COMPILE_PARTITION_COUNT: $parallel_deps
+    }
+}
+
 $env.config.show_banner = false
 $env.config.completions.algorithm = "fuzzy"
 $env.config.highlight_resolved_externals = true
