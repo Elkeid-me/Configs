@@ -21,16 +21,7 @@ $env.config.color_config = {shape_external: red_bold,
                             shape_externalarg: white}
 $env.config.cursor_shape = {emacs: line}
 
-if (which ^carapace | is-not-empty) {
-    $env.config.completions.external.completer = {|place|
-        with-env {
-            CARAPACE_COLOR: 0,
-            CARAPACE_SHELL: "nushell"
-        } {
-            carapace $place.command.0 nushell ...$place.command | from json
-        }
-    }
-} else {
+if (which ^carapace | is-empty) {
     use std/log
     log warning "Can NOT find carapace. Completions for cargo or git will be NOT available."
 }
