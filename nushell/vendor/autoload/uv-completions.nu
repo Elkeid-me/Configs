@@ -4524,6 +4524,10 @@ module completions {
     [ "automatic" "always" "never" ]
   }
 
+  def "nu-complete uv publish attestations" [] {
+    [ "automatic" "always" "never" ]
+  }
+
   def "nu-complete uv publish keyring_provider" [] {
     [ "disabled" "subprocess" ]
   }
@@ -4548,12 +4552,13 @@ module completions {
     --password(-p): string    # The password for the upload
     --token(-t): string       # The token for the upload
     --trusted-publishing: string@"nu-complete uv publish trusted_publishing" # Configure trusted publishing
+    --attestations: string@"nu-complete uv publish attestations" # Control when to generate PEP 740 publish attestations
     --keyring-provider: string@"nu-complete uv publish keyring_provider" # Attempt to use `keyring` for authentication for remote requirements files
     --publish-url: string     # The URL of the upload endpoint (not the index URL)
     --check-url: string       # Check an index URL for existing files to skip duplicate uploads
     --skip-existing
     --dry-run                 # Perform a dry run without uploading files
-    --no-attestations         # Do not upload attestations for the published files
+    --no-attestations         # Do not generate or upload attestations, including existing attestation files
     --no-cache(-n)            # Avoid reading from or writing to the cache, instead using a temporary directory for the duration of the operation
     --cache-dir: path         # Path to the cache directory
     --python-preference: string@"nu-complete uv publish python_preference"

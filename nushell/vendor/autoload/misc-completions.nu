@@ -23,6 +23,10 @@ module completions {
     export extern typst [
         ...args: string@"carapace complete"
     ]
+
+    export extern zellij [
+        ...args: string@"carapace complete"
+    ]
 }
 
 export use completions *
