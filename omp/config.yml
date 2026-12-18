@@ -69,3 +69,5 @@ commit:
   enabled: false
 astGrep:
   enabled: true
+tui:
+  screen: fullscreen
