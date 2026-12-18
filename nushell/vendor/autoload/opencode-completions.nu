@@ -14,7 +14,7 @@ module completions {
         --version(-v)                           # Show version information
         --wizard                                # Start wizard mode for a command
         --completions: string@[
-            "bash" "zsh" "fish" "sh"
+            "bash" "zsh" "fish" "powershell" "sh" "pwsh"
         ] # Print shell completion script (choices: bash, zsh, fish, sh)
         --log-level: string@[
             "all" "trace" "debug" "info" "warn" "warning" "error" "fatal" "none"
@@ -38,14 +38,17 @@ module completions {
         target?: string # Version to upgrade to (with or without a leading v)
     ]
 
+    # Uninstall OpenCode, keeping session data, configuration, and state
+    export extern "opencode uninstall" []
+
     # Start an Agent Client Protocol server
-    export extern "opencode acp" []
+    export extern "opencode acp" [
+        --login # Run auth login instead of starting the server
+    ]
 
     # Make a request to the running server
     export extern "opencode api" [
         operation: string    # OpenAPI operation ID, or an HTTP method followed by a path
-        --standalone         # Run with a private server instead of the background service
-        --server: string     # Connect to a server URL instead of the background service
         --data(-d): string   # Request body
         --header(-H): string # Request header in name:value form
         --param: string      # OpenAPI path or query parameter
@@ -60,6 +63,11 @@ module completions {
     # List configuration sources
     export extern "opencode debug config" []
 
+    # Write a heap snapshot of the running server and print its path
+    export extern "opencode debug heap-dump" [
+        --directory: string # Directory to write the snapshot into instead of the server's log directory
+    ]
+
     # Show global paths (data, config, cache, state)
     export extern "opencode debug paths" [
         name?: string@[
@@ -72,16 +80,12 @@ module completions {
 
     # list integrations and credentials
     export extern "opencode auth list" [
-        --standalone                        # Run with a private server instead of the background service
-        --server: string                    # Connect to a server URL instead of the background service
         --format: string@["default" "json"] # Output format (choices: default, json)
     ]
 
     # connect an integration
     export extern "opencode auth login" [
         target?: string  # Integration ID, name, or well-known provider URL
-        --standalone     # Run with a private server instead of the background service
-        --server: string # Connect to a server URL instead of the background service
         --method: string # Authentication method ID
         --answer: string # Provider form answer (key=value; repeat for multiple fields)
     ]
@@ -90,15 +94,11 @@ module completions {
     export extern "opencode auth logout" [
         target?: string     # Integration ID or name
         credential?: string # Credential ID or label (opens an account picker when omitted)
-        --standalone        # Run with a private server instead of the background service
-        --server: string    # Connect to a server URL instead of the background service
     ]
 
     # print stored credentials, including secrets, as JSON
     export extern "opencode auth export" [
         target?: string  # Integration ID or name
-        --standalone     # Run with a private server instead of the background service
-        --server: string # Connect to a server URL instead of the background service
     ]
 
     def "json files" [token: record] {
@@ -113,16 +113,12 @@ module completions {
     # import credentials exported by auth export
     export extern "opencode auth import" [
         file?: string@"json files" # JSON file to import (reads stdin when omitted)
-        --standalone               # Run with a private server instead of the background service
-        --server: string           # Connect to a server URL instead of the background service
     ]
 
     # switch the active account for an integration
     export extern "opencode auth switch" [
         target?: string     # Integration ID or name
         credential?: string # Credential ID or label (opens an account picker when omitted)
-        --standalone        # Run with a private server instead of the background service
-        --server: string    # Connect to a server URL instead of the background service
     ]
 
     # Manage MCP (Model Context Protocol) servers
@@ -180,15 +176,10 @@ module completions {
     ]
 
     # List all available models
-    export extern "opencode models" [
-        --standalone     # Run with a private server instead of the background service
-        --server: string # Connect to a server URL instead of the background service
-    ]
+    export extern "opencode models" []
 
     # Show shareable usage statistics
     export extern "opencode stats" [
-        --standalone      # Run with a private server instead of the background service
-        --server: string  # Connect to a server URL instead of the background service
         --days: int       # Show the last N days; 0 means today
         --year: int       # Show a calendar year
         --all             # Show lifetime statistics
@@ -203,8 +194,6 @@ module completions {
 
     # Start the minimal interactive interface
     export extern "opencode mini" [
-        --standalone                            # Run with a private server instead of the background service
-        --server: string                        # Connect to a server URL instead of the background service
         --continue(-c)                          # Continue the last session
         --session(-s): string@"sessions in pwd" # Session ID to continue, or to create if it does not exist
         --fork                                  # Fork the session when continuing
@@ -212,7 +201,23 @@ module completions {
         --replay-limit: int                     # Limit replay to the newest N messages (default: 200)
         --model(-m): string                     # Model to use in the format provider/model
         --agent: string                         # Agent to use
-        --prompt: string                        # Prompt to use
+        --prompt(-p): string                    # Prompt to use
+    ]
+
+    # Run OpenCode with a message
+    export extern "opencode run" [
+        --continue(-c)                          # Continue the last session
+        --session(-s): string@"sessions in pwd" # Session ID to continue, or to create if it does not exist
+        --fork                                  # Fork the session before continuing
+        --worktree(-w)                          # Start a new session in a new git worktree, optionally with this name
+        --model(-m): string                     # Model to use in the format provider/model#variant
+        --agent: string                         # Agent to use
+        --format: string@["default" "json"]     # Output format (choices: default, json)
+        --file(-f): string                      # File to attach to the message
+        --title: string                         # Session title
+        --archived                              # Create the session archived so it stays out of session lists (useful for scripted or CI runs)
+        --thinking                              # Show thinking blocks
+        --auto                                  # Auto-approve permissions that are not explicitly denied
     ]
 
     # Manage sessions
@@ -220,8 +225,6 @@ module completions {
 
     # List top-level sessions in the current project, newest first
     export extern "opencode session list" [
-        --standalone                      # Run with a private server instead of the background service
-        --server: string                  # Connect to a server URL instead of the background service
         --max-count(-n): int              # Limit to N most recent sessions (default: 100)
         --format: string@["table" "json"] # Output format (choices: table, json)
     ]
@@ -229,23 +232,17 @@ module completions {
     # Delete a session and its child sessions
     export extern "opencode session delete" [
         session: string@"sessions in pwd" # Session ID to delete
-        --standalone                      # Run with a private server instead of the background service
-        --server: string                  # Connect to a server URL instead of the background service
     ]
 
     # Export session data as JSON
     export extern "opencode session export" [
         session?: string@"sessions in pwd" # Session ID to export
-        --standalone                       # Run with a private server instead of the background service
-        --server: string                   # Connect to a server URL instead of the background service
         --sanitize                         # Redact sensitive transcript and file data
     ]
 
     # Import session data from a JSON file or URL
     export extern "opencode session import" [
         file: string@"json files" # JSON file or URL to import
-        --standalone              # Run with a private server instead of the background service
-        --server: string          # Connect to a server URL instead of the background service
         --directory: string       # Directory in which to import the session
     ]
 
@@ -284,14 +281,40 @@ module completions {
     ]
 
     # Reload configuration
-    export extern "opencode reload" [
-        --standalone     # Run with a private server instead of the background service
-        --server: string # Connect to a server URL instead of the background service
+    export extern "opencode reload" []
+
+    # Manage remote machines
+    export extern "opencode machine" []
+
+    # Add a machine and print a one-time join string
+    export extern "opencode machine add" [
+        name: string  # Name of the machine
+        --url: string # Use an external HTTP(S) server URL in the join string
+        --replace     # Replace the key of an already-paired machine
+    ]
+
+    # List machines
+    export extern "opencode machine list" []
+
+    # Remove a machine
+    export extern "opencode machine remove" [
+        name: string # Name of the machine
+    ]
+
+    # Update a machine's worker
+    export extern "opencode machine update" [
+        name: string # Name of the machine
+        --all        # Update every online machine
+        --to: string # Worker version to update to, such as 0.2.0 (default: the one this server recommends)
+        --force      # Stop running commands and port forwards instead of waiting for them
+        --wait       # Wait until each machine reconnects on the new version
     ]
 
     # Print one-time links to connect a browser or app
     export extern "opencode pair" [
         --url: string # Use an external HTTP(S) server URL in pairing links
+        --remote      # Pair through the OpenTunnel remote address, enabling remote access if needed (exposes the server to the internet)
+        --yes(-y)     # Accept exposing the server to the internet when --remote enables remote access for the first time (required without an interactive terminal)
     ]
 
     # Start the v2 API and web server
