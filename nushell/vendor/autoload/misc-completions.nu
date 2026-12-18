@@ -20,7 +20,15 @@ module completions {
         ...args: string@"carapace complete"
     ]
 
+    export extern pacman [
+        ...args: string@"carapace complete"
+    ]
+
     export extern typst [
+        ...args: string@"carapace complete"
+    ]
+
+    export extern yay [
         ...args: string@"carapace complete"
     ]
 

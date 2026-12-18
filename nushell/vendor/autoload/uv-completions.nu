@@ -4,12 +4,12 @@ module completions {
     [ "only-managed" "managed" "system" "only-system" ]
   }
 
-  def "nu-complete uv python_fetch" [] {
-    [ "automatic" "manual" "never" ]
-  }
-
   def "nu-complete uv color" [] {
     [ "auto" "always" "never" ]
+  }
+
+  def "nu-complete uv tls_ca_store" [] {
+    [ "system" "bundled" ]
   }
 
   # An extremely fast Python package manager.
@@ -21,22 +21,20 @@ module completions {
     --no-managed-python       # Disable use of uv-managed Python versions [env: UV_NO_MANAGED_PYTHON=]
     --allow-python-downloads  # Allow automatically downloading Python when required. [env: "UV_PYTHON_DOWNLOADS=auto"]
     --no-python-downloads     # Disable automatic downloads of Python. [env: "UV_PYTHON_DOWNLOADS=never"]
-    --python-fetch: string@"nu-complete uv python_fetch" # Deprecated option for configuring automatic Python downloads
     --quiet(-q)               # Use quiet output
     --verbose(-v)             # Use verbose output
     --no-color                # Disable colors
     --color: string@"nu-complete uv color" # Control the use of color in output
-    --native-tls              # (Deprecated: use `--system-certs` instead.) Whether to load TLS certificates from the platform's native certificate store [env: UV_NATIVE_TLS=]
-    --no-native-tls
-    --system-certs            # Whether to load TLS certificates from the platform's native certificate store [env: UV_SYSTEM_CERTS=]
+    --system-certs            # Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]
     --no-system-certs
+    --tls-ca-store: string@"nu-complete uv tls_ca_store" # Choose CA stores for TLS [env: UV_TLS_CA_STORE=]
     --offline                 # Disable network access [env: UV_OFFLINE=]
     --no-offline
     --allow-insecure-host: string # Allow insecure connections to a host
     --preview                 # Whether to enable all experimental preview features [env: UV_PREVIEW=]
     --no-preview
     --preview-features: string # Enable experimental preview features
-    --isolated                # Avoid discovering a `pyproject.toml` or `uv.toml` file [env: UV_ISOLATED=]
+    --variants-target: path   # Read the target's supported wheel variant properties from a TOML file
     --show-settings           # Show the resolved settings for the current command
     --no-progress             # Hide all progress outputs [env: UV_NO_PROGRESS=]
     --no-installer-metadata   # Skip writing `uv` installer metadata files (e.g., `INSTALLER`, `REQUESTED`, and `direct_url.json`) to site-packages `.dist-info` directories [env: UV_NO_INSTALLER_METADATA=]
@@ -51,12 +49,12 @@ module completions {
     [ "only-managed" "managed" "system" "only-system" ]
   }
 
-  def "nu-complete uv auth python_fetch" [] {
-    [ "automatic" "manual" "never" ]
-  }
-
   def "nu-complete uv auth color" [] {
     [ "auto" "always" "never" ]
+  }
+
+  def "nu-complete uv auth tls_ca_store" [] {
+    [ "system" "bundled" ]
   }
 
   # Manage authentication
@@ -68,22 +66,20 @@ module completions {
     --no-managed-python       # Disable use of uv-managed Python versions [env: UV_NO_MANAGED_PYTHON=]
     --allow-python-downloads  # Allow automatically downloading Python when required. [env: "UV_PYTHON_DOWNLOADS=auto"]
     --no-python-downloads     # Disable automatic downloads of Python. [env: "UV_PYTHON_DOWNLOADS=never"]
-    --python-fetch: string@"nu-complete uv auth python_fetch" # Deprecated option for configuring automatic Python downloads
     --quiet(-q)               # Use quiet output
     --verbose(-v)             # Use verbose output
     --no-color                # Disable colors
     --color: string@"nu-complete uv auth color" # Control the use of color in output
-    --native-tls              # (Deprecated: use `--system-certs` instead.) Whether to load TLS certificates from the platform's native certificate store [env: UV_NATIVE_TLS=]
-    --no-native-tls
-    --system-certs            # Whether to load TLS certificates from the platform's native certificate store [env: UV_SYSTEM_CERTS=]
+    --system-certs            # Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]
     --no-system-certs
+    --tls-ca-store: string@"nu-complete uv auth tls_ca_store" # Choose CA stores for TLS [env: UV_TLS_CA_STORE=]
     --offline                 # Disable network access [env: UV_OFFLINE=]
     --no-offline
     --allow-insecure-host: string # Allow insecure connections to a host
     --preview                 # Whether to enable all experimental preview features [env: UV_PREVIEW=]
     --no-preview
     --preview-features: string # Enable experimental preview features
-    --isolated                # Avoid discovering a `pyproject.toml` or `uv.toml` file [env: UV_ISOLATED=]
+    --variants-target: path   # Read the target's supported wheel variant properties from a TOML file
     --show-settings           # Show the resolved settings for the current command
     --no-progress             # Hide all progress outputs [env: UV_NO_PROGRESS=]
     --no-installer-metadata   # Skip writing `uv` installer metadata files (e.g., `INSTALLER`, `REQUESTED`, and `direct_url.json`) to site-packages `.dist-info` directories [env: UV_NO_INSTALLER_METADATA=]
@@ -101,12 +97,12 @@ module completions {
     [ "only-managed" "managed" "system" "only-system" ]
   }
 
-  def "nu-complete uv auth login python_fetch" [] {
-    [ "automatic" "manual" "never" ]
-  }
-
   def "nu-complete uv auth login color" [] {
     [ "auto" "always" "never" ]
+  }
+
+  def "nu-complete uv auth login tls_ca_store" [] {
+    [ "system" "bundled" ]
   }
 
   # Login to a service
@@ -122,22 +118,20 @@ module completions {
     --no-managed-python       # Disable use of uv-managed Python versions [env: UV_NO_MANAGED_PYTHON=]
     --allow-python-downloads  # Allow automatically downloading Python when required. [env: "UV_PYTHON_DOWNLOADS=auto"]
     --no-python-downloads     # Disable automatic downloads of Python. [env: "UV_PYTHON_DOWNLOADS=never"]
-    --python-fetch: string@"nu-complete uv auth login python_fetch" # Deprecated option for configuring automatic Python downloads
     --quiet(-q)               # Use quiet output
     --verbose(-v)             # Use verbose output
     --no-color                # Disable colors
     --color: string@"nu-complete uv auth login color" # Control the use of color in output
-    --native-tls              # (Deprecated: use `--system-certs` instead.) Whether to load TLS certificates from the platform's native certificate store [env: UV_NATIVE_TLS=]
-    --no-native-tls
-    --system-certs            # Whether to load TLS certificates from the platform's native certificate store [env: UV_SYSTEM_CERTS=]
+    --system-certs            # Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]
     --no-system-certs
+    --tls-ca-store: string@"nu-complete uv auth login tls_ca_store" # Choose CA stores for TLS [env: UV_TLS_CA_STORE=]
     --offline                 # Disable network access [env: UV_OFFLINE=]
     --no-offline
     --allow-insecure-host: string # Allow insecure connections to a host
     --preview                 # Whether to enable all experimental preview features [env: UV_PREVIEW=]
     --no-preview
     --preview-features: string # Enable experimental preview features
-    --isolated                # Avoid discovering a `pyproject.toml` or `uv.toml` file [env: UV_ISOLATED=]
+    --variants-target: path   # Read the target's supported wheel variant properties from a TOML file
     --show-settings           # Show the resolved settings for the current command
     --no-progress             # Hide all progress outputs [env: UV_NO_PROGRESS=]
     --no-installer-metadata   # Skip writing `uv` installer metadata files (e.g., `INSTALLER`, `REQUESTED`, and `direct_url.json`) to site-packages `.dist-info` directories [env: UV_NO_INSTALLER_METADATA=]
@@ -156,12 +150,12 @@ module completions {
     [ "only-managed" "managed" "system" "only-system" ]
   }
 
-  def "nu-complete uv auth logout python_fetch" [] {
-    [ "automatic" "manual" "never" ]
-  }
-
   def "nu-complete uv auth logout color" [] {
     [ "auto" "always" "never" ]
+  }
+
+  def "nu-complete uv auth logout tls_ca_store" [] {
+    [ "system" "bundled" ]
   }
 
   # Logout of a service
@@ -175,22 +169,20 @@ module completions {
     --no-managed-python       # Disable use of uv-managed Python versions [env: UV_NO_MANAGED_PYTHON=]
     --allow-python-downloads  # Allow automatically downloading Python when required. [env: "UV_PYTHON_DOWNLOADS=auto"]
     --no-python-downloads     # Disable automatic downloads of Python. [env: "UV_PYTHON_DOWNLOADS=never"]
-    --python-fetch: string@"nu-complete uv auth logout python_fetch" # Deprecated option for configuring automatic Python downloads
     --quiet(-q)               # Use quiet output
     --verbose(-v)             # Use verbose output
     --no-color                # Disable colors
     --color: string@"nu-complete uv auth logout color" # Control the use of color in output
-    --native-tls              # (Deprecated: use `--system-certs` instead.) Whether to load TLS certificates from the platform's native certificate store [env: UV_NATIVE_TLS=]
-    --no-native-tls
-    --system-certs            # Whether to load TLS certificates from the platform's native certificate store [env: UV_SYSTEM_CERTS=]
+    --system-certs            # Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]
     --no-system-certs
+    --tls-ca-store: string@"nu-complete uv auth logout tls_ca_store" # Choose CA stores for TLS [env: UV_TLS_CA_STORE=]
     --offline                 # Disable network access [env: UV_OFFLINE=]
     --no-offline
     --allow-insecure-host: string # Allow insecure connections to a host
     --preview                 # Whether to enable all experimental preview features [env: UV_PREVIEW=]
     --no-preview
     --preview-features: string # Enable experimental preview features
-    --isolated                # Avoid discovering a `pyproject.toml` or `uv.toml` file [env: UV_ISOLATED=]
+    --variants-target: path   # Read the target's supported wheel variant properties from a TOML file
     --show-settings           # Show the resolved settings for the current command
     --no-progress             # Hide all progress outputs [env: UV_NO_PROGRESS=]
     --no-installer-metadata   # Skip writing `uv` installer metadata files (e.g., `INSTALLER`, `REQUESTED`, and `direct_url.json`) to site-packages `.dist-info` directories [env: UV_NO_INSTALLER_METADATA=]
@@ -209,12 +201,12 @@ module completions {
     [ "only-managed" "managed" "system" "only-system" ]
   }
 
-  def "nu-complete uv auth token python_fetch" [] {
-    [ "automatic" "manual" "never" ]
-  }
-
   def "nu-complete uv auth token color" [] {
     [ "auto" "always" "never" ]
+  }
+
+  def "nu-complete uv auth token tls_ca_store" [] {
+    [ "system" "bundled" ]
   }
 
   # Show the authentication token for a service
@@ -228,22 +220,20 @@ module completions {
     --no-managed-python       # Disable use of uv-managed Python versions [env: UV_NO_MANAGED_PYTHON=]
     --allow-python-downloads  # Allow automatically downloading Python when required. [env: "UV_PYTHON_DOWNLOADS=auto"]
     --no-python-downloads     # Disable automatic downloads of Python. [env: "UV_PYTHON_DOWNLOADS=never"]
-    --python-fetch: string@"nu-complete uv auth token python_fetch" # Deprecated option for configuring automatic Python downloads
     --quiet(-q)               # Use quiet output
     --verbose(-v)             # Use verbose output
     --no-color                # Disable colors
     --color: string@"nu-complete uv auth token color" # Control the use of color in output
-    --native-tls              # (Deprecated: use `--system-certs` instead.) Whether to load TLS certificates from the platform's native certificate store [env: UV_NATIVE_TLS=]
-    --no-native-tls
-    --system-certs            # Whether to load TLS certificates from the platform's native certificate store [env: UV_SYSTEM_CERTS=]
+    --system-certs            # Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]
     --no-system-certs
+    --tls-ca-store: string@"nu-complete uv auth token tls_ca_store" # Choose CA stores for TLS [env: UV_TLS_CA_STORE=]
     --offline                 # Disable network access [env: UV_OFFLINE=]
     --no-offline
     --allow-insecure-host: string # Allow insecure connections to a host
     --preview                 # Whether to enable all experimental preview features [env: UV_PREVIEW=]
     --no-preview
     --preview-features: string # Enable experimental preview features
-    --isolated                # Avoid discovering a `pyproject.toml` or `uv.toml` file [env: UV_ISOLATED=]
+    --variants-target: path   # Read the target's supported wheel variant properties from a TOML file
     --show-settings           # Show the resolved settings for the current command
     --no-progress             # Hide all progress outputs [env: UV_NO_PROGRESS=]
     --no-installer-metadata   # Skip writing `uv` installer metadata files (e.g., `INSTALLER`, `REQUESTED`, and `direct_url.json`) to site-packages `.dist-info` directories [env: UV_NO_INSTALLER_METADATA=]
@@ -258,12 +248,12 @@ module completions {
     [ "only-managed" "managed" "system" "only-system" ]
   }
 
-  def "nu-complete uv auth dir python_fetch" [] {
-    [ "automatic" "manual" "never" ]
-  }
-
   def "nu-complete uv auth dir color" [] {
     [ "auto" "always" "never" ]
+  }
+
+  def "nu-complete uv auth dir tls_ca_store" [] {
+    [ "system" "bundled" ]
   }
 
   # Show the path to the uv credentials directory
@@ -275,22 +265,20 @@ module completions {
     --no-managed-python       # Disable use of uv-managed Python versions [env: UV_NO_MANAGED_PYTHON=]
     --allow-python-downloads  # Allow automatically downloading Python when required. [env: "UV_PYTHON_DOWNLOADS=auto"]
     --no-python-downloads     # Disable automatic downloads of Python. [env: "UV_PYTHON_DOWNLOADS=never"]
-    --python-fetch: string@"nu-complete uv auth dir python_fetch" # Deprecated option for configuring automatic Python downloads
     --quiet(-q)               # Use quiet output
     --verbose(-v)             # Use verbose output
     --no-color                # Disable colors
     --color: string@"nu-complete uv auth dir color" # Control the use of color in output
-    --native-tls              # (Deprecated: use `--system-certs` instead.) Whether to load TLS certificates from the platform's native certificate store [env: UV_NATIVE_TLS=]
-    --no-native-tls
-    --system-certs            # Whether to load TLS certificates from the platform's native certificate store [env: UV_SYSTEM_CERTS=]
+    --system-certs            # Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]
     --no-system-certs
+    --tls-ca-store: string@"nu-complete uv auth dir tls_ca_store" # Choose CA stores for TLS [env: UV_TLS_CA_STORE=]
     --offline                 # Disable network access [env: UV_OFFLINE=]
     --no-offline
     --allow-insecure-host: string # Allow insecure connections to a host
     --preview                 # Whether to enable all experimental preview features [env: UV_PREVIEW=]
     --no-preview
     --preview-features: string # Enable experimental preview features
-    --isolated                # Avoid discovering a `pyproject.toml` or `uv.toml` file [env: UV_ISOLATED=]
+    --variants-target: path   # Read the target's supported wheel variant properties from a TOML file
     --show-settings           # Show the resolved settings for the current command
     --no-progress             # Hide all progress outputs [env: UV_NO_PROGRESS=]
     --no-installer-metadata   # Skip writing `uv` installer metadata files (e.g., `INSTALLER`, `REQUESTED`, and `direct_url.json`) to site-packages `.dist-info` directories [env: UV_NO_INSTALLER_METADATA=]
@@ -308,12 +296,12 @@ module completions {
     [ "only-managed" "managed" "system" "only-system" ]
   }
 
-  def "nu-complete uv auth helper python_fetch" [] {
-    [ "automatic" "manual" "never" ]
-  }
-
   def "nu-complete uv auth helper color" [] {
     [ "auto" "always" "never" ]
+  }
+
+  def "nu-complete uv auth helper tls_ca_store" [] {
+    [ "system" "bundled" ]
   }
 
   # Act as a credential helper for external tools
@@ -326,22 +314,20 @@ module completions {
     --no-managed-python       # Disable use of uv-managed Python versions [env: UV_NO_MANAGED_PYTHON=]
     --allow-python-downloads  # Allow automatically downloading Python when required. [env: "UV_PYTHON_DOWNLOADS=auto"]
     --no-python-downloads     # Disable automatic downloads of Python. [env: "UV_PYTHON_DOWNLOADS=never"]
-    --python-fetch: string@"nu-complete uv auth helper python_fetch" # Deprecated option for configuring automatic Python downloads
     --quiet(-q)               # Use quiet output
     --verbose(-v)             # Use verbose output
     --no-color                # Disable colors
     --color: string@"nu-complete uv auth helper color" # Control the use of color in output
-    --native-tls              # (Deprecated: use `--system-certs` instead.) Whether to load TLS certificates from the platform's native certificate store [env: UV_NATIVE_TLS=]
-    --no-native-tls
-    --system-certs            # Whether to load TLS certificates from the platform's native certificate store [env: UV_SYSTEM_CERTS=]
+    --system-certs            # Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]
     --no-system-certs
+    --tls-ca-store: string@"nu-complete uv auth helper tls_ca_store" # Choose CA stores for TLS [env: UV_TLS_CA_STORE=]
     --offline                 # Disable network access [env: UV_OFFLINE=]
     --no-offline
     --allow-insecure-host: string # Allow insecure connections to a host
     --preview                 # Whether to enable all experimental preview features [env: UV_PREVIEW=]
     --no-preview
     --preview-features: string # Enable experimental preview features
-    --isolated                # Avoid discovering a `pyproject.toml` or `uv.toml` file [env: UV_ISOLATED=]
+    --variants-target: path   # Read the target's supported wheel variant properties from a TOML file
     --show-settings           # Show the resolved settings for the current command
     --no-progress             # Hide all progress outputs [env: UV_NO_PROGRESS=]
     --no-installer-metadata   # Skip writing `uv` installer metadata files (e.g., `INSTALLER`, `REQUESTED`, and `direct_url.json`) to site-packages `.dist-info` directories [env: UV_NO_INSTALLER_METADATA=]
@@ -355,12 +341,12 @@ module completions {
     [ "only-managed" "managed" "system" "only-system" ]
   }
 
-  def "nu-complete uv auth helper get python_fetch" [] {
-    [ "automatic" "manual" "never" ]
-  }
-
   def "nu-complete uv auth helper get color" [] {
     [ "auto" "always" "never" ]
+  }
+
+  def "nu-complete uv auth helper get tls_ca_store" [] {
+    [ "system" "bundled" ]
   }
 
   # Retrieve credentials for a URI
@@ -372,22 +358,20 @@ module completions {
     --no-managed-python       # Disable use of uv-managed Python versions [env: UV_NO_MANAGED_PYTHON=]
     --allow-python-downloads  # Allow automatically downloading Python when required. [env: "UV_PYTHON_DOWNLOADS=auto"]
     --no-python-downloads     # Disable automatic downloads of Python. [env: "UV_PYTHON_DOWNLOADS=never"]
-    --python-fetch: string@"nu-complete uv auth helper get python_fetch" # Deprecated option for configuring automatic Python downloads
     --quiet(-q)               # Use quiet output
     --verbose(-v)             # Use verbose output
     --no-color                # Disable colors
     --color: string@"nu-complete uv auth helper get color" # Control the use of color in output
-    --native-tls              # (Deprecated: use `--system-certs` instead.) Whether to load TLS certificates from the platform's native certificate store [env: UV_NATIVE_TLS=]
-    --no-native-tls
-    --system-certs            # Whether to load TLS certificates from the platform's native certificate store [env: UV_SYSTEM_CERTS=]
+    --system-certs            # Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]
     --no-system-certs
+    --tls-ca-store: string@"nu-complete uv auth helper get tls_ca_store" # Choose CA stores for TLS [env: UV_TLS_CA_STORE=]
     --offline                 # Disable network access [env: UV_OFFLINE=]
     --no-offline
     --allow-insecure-host: string # Allow insecure connections to a host
     --preview                 # Whether to enable all experimental preview features [env: UV_PREVIEW=]
     --no-preview
     --preview-features: string # Enable experimental preview features
-    --isolated                # Avoid discovering a `pyproject.toml` or `uv.toml` file [env: UV_ISOLATED=]
+    --variants-target: path   # Read the target's supported wheel variant properties from a TOML file
     --show-settings           # Show the resolved settings for the current command
     --no-progress             # Hide all progress outputs [env: UV_NO_PROGRESS=]
     --no-installer-metadata   # Skip writing `uv` installer metadata files (e.g., `INSTALLER`, `REQUESTED`, and `direct_url.json`) to site-packages `.dist-info` directories [env: UV_NO_INSTALLER_METADATA=]
@@ -429,12 +413,12 @@ module completions {
     [ "only-managed" "managed" "system" "only-system" ]
   }
 
-  def "nu-complete uv run python_fetch" [] {
-    [ "automatic" "manual" "never" ]
-  }
-
   def "nu-complete uv run color" [] {
     [ "auto" "always" "never" ]
+  }
+
+  def "nu-complete uv run tls_ca_store" [] {
+    [ "system" "bundled" ]
   }
 
   # Run a command or script
@@ -529,21 +513,20 @@ module completions {
     --no-managed-python       # Disable use of uv-managed Python versions [env: UV_NO_MANAGED_PYTHON=]
     --allow-python-downloads  # Allow automatically downloading Python when required. [env: "UV_PYTHON_DOWNLOADS=auto"]
     --no-python-downloads     # Disable automatic downloads of Python. [env: "UV_PYTHON_DOWNLOADS=never"]
-    --python-fetch: string@"nu-complete uv run python_fetch" # Deprecated option for configuring automatic Python downloads
     --quiet(-q)               # Use quiet output
     --verbose(-v)             # Use verbose output
     --no-color                # Disable colors
     --color: string@"nu-complete uv run color" # Control the use of color in output
-    --native-tls              # (Deprecated: use `--system-certs` instead.) Whether to load TLS certificates from the platform's native certificate store [env: UV_NATIVE_TLS=]
-    --no-native-tls
-    --system-certs            # Whether to load TLS certificates from the platform's native certificate store [env: UV_SYSTEM_CERTS=]
+    --system-certs            # Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]
     --no-system-certs
+    --tls-ca-store: string@"nu-complete uv run tls_ca_store" # Choose CA stores for TLS [env: UV_TLS_CA_STORE=]
     --offline                 # Disable network access [env: UV_OFFLINE=]
     --no-offline
     --allow-insecure-host: string # Allow insecure connections to a host
     --preview                 # Whether to enable all experimental preview features [env: UV_PREVIEW=]
     --no-preview
     --preview-features: string # Enable experimental preview features
+    --variants-target: path   # Read the target's supported wheel variant properties from a TOML file
     --show-settings           # Show the resolved settings for the current command
     --no-progress             # Hide all progress outputs [env: UV_NO_PROGRESS=]
     --no-installer-metadata   # Skip writing `uv` installer metadata files (e.g., `INSTALLER`, `REQUESTED`, and `direct_url.json`) to site-packages `.dist-info` directories [env: UV_NO_INSTALLER_METADATA=]
@@ -569,19 +552,18 @@ module completions {
     [ "only-managed" "managed" "system" "only-system" ]
   }
 
-  def "nu-complete uv init python_fetch" [] {
-    [ "automatic" "manual" "never" ]
-  }
-
   def "nu-complete uv init color" [] {
     [ "auto" "always" "never" ]
+  }
+
+  def "nu-complete uv init tls_ca_store" [] {
+    [ "system" "bundled" ]
   }
 
   # Create a new project
   export extern "uv init" [
     --name: string            # The name of the project
     --bare                    # Only create a `pyproject.toml`
-    --virtual                 # Create a virtual project, rather than a package
     --package                 # Set up the project to be built as a Python package
     --no-package              # Do not set up the project to be built as a Python package
     --app                     # Create a project for an application
@@ -605,22 +587,20 @@ module completions {
     --no-managed-python       # Disable use of uv-managed Python versions [env: UV_NO_MANAGED_PYTHON=]
     --allow-python-downloads  # Allow automatically downloading Python when required. [env: "UV_PYTHON_DOWNLOADS=auto"]
     --no-python-downloads     # Disable automatic downloads of Python. [env: "UV_PYTHON_DOWNLOADS=never"]
-    --python-fetch: string@"nu-complete uv init python_fetch" # Deprecated option for configuring automatic Python downloads
     --quiet(-q)               # Use quiet output
     --verbose(-v)             # Use verbose output
     --no-color                # Disable colors
     --color: string@"nu-complete uv init color" # Control the use of color in output
-    --native-tls              # (Deprecated: use `--system-certs` instead.) Whether to load TLS certificates from the platform's native certificate store [env: UV_NATIVE_TLS=]
-    --no-native-tls
-    --system-certs            # Whether to load TLS certificates from the platform's native certificate store [env: UV_SYSTEM_CERTS=]
+    --system-certs            # Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]
     --no-system-certs
+    --tls-ca-store: string@"nu-complete uv init tls_ca_store" # Choose CA stores for TLS [env: UV_TLS_CA_STORE=]
     --offline                 # Disable network access [env: UV_OFFLINE=]
     --no-offline
     --allow-insecure-host: string # Allow insecure connections to a host
     --preview                 # Whether to enable all experimental preview features [env: UV_PREVIEW=]
     --no-preview
     --preview-features: string # Enable experimental preview features
-    --isolated                # Avoid discovering a `pyproject.toml` or `uv.toml` file [env: UV_ISOLATED=]
+    --variants-target: path   # Read the target's supported wheel variant properties from a TOML file
     --show-settings           # Show the resolved settings for the current command
     --no-progress             # Hide all progress outputs [env: UV_NO_PROGRESS=]
     --no-installer-metadata   # Skip writing `uv` installer metadata files (e.g., `INSTALLER`, `REQUESTED`, and `direct_url.json`) to site-packages `.dist-info` directories [env: UV_NO_INSTALLER_METADATA=]
@@ -663,12 +643,12 @@ module completions {
     [ "only-managed" "managed" "system" "only-system" ]
   }
 
-  def "nu-complete uv add python_fetch" [] {
-    [ "automatic" "manual" "never" ]
-  }
-
   def "nu-complete uv add color" [] {
     [ "auto" "always" "never" ]
+  }
+
+  def "nu-complete uv add tls_ca_store" [] {
+    [ "system" "bundled" ]
   }
 
   # Add dependencies to the project
@@ -759,22 +739,20 @@ module completions {
     --no-managed-python       # Disable use of uv-managed Python versions [env: UV_NO_MANAGED_PYTHON=]
     --allow-python-downloads  # Allow automatically downloading Python when required. [env: "UV_PYTHON_DOWNLOADS=auto"]
     --no-python-downloads     # Disable automatic downloads of Python. [env: "UV_PYTHON_DOWNLOADS=never"]
-    --python-fetch: string@"nu-complete uv add python_fetch" # Deprecated option for configuring automatic Python downloads
     --quiet(-q)               # Use quiet output
     --verbose(-v)             # Use verbose output
     --no-color                # Disable colors
     --color: string@"nu-complete uv add color" # Control the use of color in output
-    --native-tls              # (Deprecated: use `--system-certs` instead.) Whether to load TLS certificates from the platform's native certificate store [env: UV_NATIVE_TLS=]
-    --no-native-tls
-    --system-certs            # Whether to load TLS certificates from the platform's native certificate store [env: UV_SYSTEM_CERTS=]
+    --system-certs            # Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]
     --no-system-certs
+    --tls-ca-store: string@"nu-complete uv add tls_ca_store" # Choose CA stores for TLS [env: UV_TLS_CA_STORE=]
     --offline                 # Disable network access [env: UV_OFFLINE=]
     --no-offline
     --allow-insecure-host: string # Allow insecure connections to a host
     --preview                 # Whether to enable all experimental preview features [env: UV_PREVIEW=]
     --no-preview
     --preview-features: string # Enable experimental preview features
-    --isolated                # Avoid discovering a `pyproject.toml` or `uv.toml` file [env: UV_ISOLATED=]
+    --variants-target: path   # Read the target's supported wheel variant properties from a TOML file
     --show-settings           # Show the resolved settings for the current command
     --no-progress             # Hide all progress outputs [env: UV_NO_PROGRESS=]
     --no-installer-metadata   # Skip writing `uv` installer metadata files (e.g., `INSTALLER`, `REQUESTED`, and `direct_url.json`) to site-packages `.dist-info` directories [env: UV_NO_INSTALLER_METADATA=]
@@ -813,12 +791,12 @@ module completions {
     [ "only-managed" "managed" "system" "only-system" ]
   }
 
-  def "nu-complete uv remove python_fetch" [] {
-    [ "automatic" "manual" "never" ]
-  }
-
   def "nu-complete uv remove color" [] {
     [ "auto" "always" "never" ]
+  }
+
+  def "nu-complete uv remove tls_ca_store" [] {
+    [ "system" "bundled" ]
   }
 
   # Remove dependencies from the project
@@ -886,22 +864,20 @@ module completions {
     --no-managed-python       # Disable use of uv-managed Python versions [env: UV_NO_MANAGED_PYTHON=]
     --allow-python-downloads  # Allow automatically downloading Python when required. [env: "UV_PYTHON_DOWNLOADS=auto"]
     --no-python-downloads     # Disable automatic downloads of Python. [env: "UV_PYTHON_DOWNLOADS=never"]
-    --python-fetch: string@"nu-complete uv remove python_fetch" # Deprecated option for configuring automatic Python downloads
     --quiet(-q)               # Use quiet output
     --verbose(-v)             # Use verbose output
     --no-color                # Disable colors
     --color: string@"nu-complete uv remove color" # Control the use of color in output
-    --native-tls              # (Deprecated: use `--system-certs` instead.) Whether to load TLS certificates from the platform's native certificate store [env: UV_NATIVE_TLS=]
-    --no-native-tls
-    --system-certs            # Whether to load TLS certificates from the platform's native certificate store [env: UV_SYSTEM_CERTS=]
+    --system-certs            # Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]
     --no-system-certs
+    --tls-ca-store: string@"nu-complete uv remove tls_ca_store" # Choose CA stores for TLS [env: UV_TLS_CA_STORE=]
     --offline                 # Disable network access [env: UV_OFFLINE=]
     --no-offline
     --allow-insecure-host: string # Allow insecure connections to a host
     --preview                 # Whether to enable all experimental preview features [env: UV_PREVIEW=]
     --no-preview
     --preview-features: string # Enable experimental preview features
-    --isolated                # Avoid discovering a `pyproject.toml` or `uv.toml` file [env: UV_ISOLATED=]
+    --variants-target: path   # Read the target's supported wheel variant properties from a TOML file
     --show-settings           # Show the resolved settings for the current command
     --no-progress             # Hide all progress outputs [env: UV_NO_PROGRESS=]
     --no-installer-metadata   # Skip writing `uv` installer metadata files (e.g., `INSTALLER`, `REQUESTED`, and `direct_url.json`) to site-packages `.dist-info` directories [env: UV_NO_INSTALLER_METADATA=]
@@ -948,12 +924,12 @@ module completions {
     [ "only-managed" "managed" "system" "only-system" ]
   }
 
-  def "nu-complete uv version python_fetch" [] {
-    [ "automatic" "manual" "never" ]
-  }
-
   def "nu-complete uv version color" [] {
     [ "auto" "always" "never" ]
+  }
+
+  def "nu-complete uv version tls_ca_store" [] {
+    [ "system" "bundled" ]
   }
 
   # Read or update the project's version
@@ -1021,22 +997,20 @@ module completions {
     --no-managed-python       # Disable use of uv-managed Python versions [env: UV_NO_MANAGED_PYTHON=]
     --allow-python-downloads  # Allow automatically downloading Python when required. [env: "UV_PYTHON_DOWNLOADS=auto"]
     --no-python-downloads     # Disable automatic downloads of Python. [env: "UV_PYTHON_DOWNLOADS=never"]
-    --python-fetch: string@"nu-complete uv version python_fetch" # Deprecated option for configuring automatic Python downloads
     --quiet(-q)               # Use quiet output
     --verbose(-v)             # Use verbose output
     --no-color                # Disable colors
     --color: string@"nu-complete uv version color" # Control the use of color in output
-    --native-tls              # (Deprecated: use `--system-certs` instead.) Whether to load TLS certificates from the platform's native certificate store [env: UV_NATIVE_TLS=]
-    --no-native-tls
-    --system-certs            # Whether to load TLS certificates from the platform's native certificate store [env: UV_SYSTEM_CERTS=]
+    --system-certs            # Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]
     --no-system-certs
+    --tls-ca-store: string@"nu-complete uv version tls_ca_store" # Choose CA stores for TLS [env: UV_TLS_CA_STORE=]
     --offline                 # Disable network access [env: UV_OFFLINE=]
     --no-offline
     --allow-insecure-host: string # Allow insecure connections to a host
     --preview                 # Whether to enable all experimental preview features [env: UV_PREVIEW=]
     --no-preview
     --preview-features: string # Enable experimental preview features
-    --isolated                # Avoid discovering a `pyproject.toml` or `uv.toml` file [env: UV_ISOLATED=]
+    --variants-target: path   # Read the target's supported wheel variant properties from a TOML file
     --show-settings           # Show the resolved settings for the current command
     --no-progress             # Hide all progress outputs [env: UV_NO_PROGRESS=]
     --no-installer-metadata   # Skip writing `uv` installer metadata files (e.g., `INSTALLER`, `REQUESTED`, and `direct_url.json`) to site-packages `.dist-info` directories [env: UV_NO_INSTALLER_METADATA=]
@@ -1083,12 +1057,12 @@ module completions {
     [ "only-managed" "managed" "system" "only-system" ]
   }
 
-  def "nu-complete uv sync python_fetch" [] {
-    [ "automatic" "manual" "never" ]
-  }
-
   def "nu-complete uv sync color" [] {
     [ "auto" "always" "never" ]
+  }
+
+  def "nu-complete uv sync tls_ca_store" [] {
+    [ "system" "bundled" ]
   }
 
   # Update the project's environment
@@ -1183,22 +1157,20 @@ module completions {
     --no-managed-python       # Disable use of uv-managed Python versions [env: UV_NO_MANAGED_PYTHON=]
     --allow-python-downloads  # Allow automatically downloading Python when required. [env: "UV_PYTHON_DOWNLOADS=auto"]
     --no-python-downloads     # Disable automatic downloads of Python. [env: "UV_PYTHON_DOWNLOADS=never"]
-    --python-fetch: string@"nu-complete uv sync python_fetch" # Deprecated option for configuring automatic Python downloads
     --quiet(-q)               # Use quiet output
     --verbose(-v)             # Use verbose output
     --no-color                # Disable colors
     --color: string@"nu-complete uv sync color" # Control the use of color in output
-    --native-tls              # (Deprecated: use `--system-certs` instead.) Whether to load TLS certificates from the platform's native certificate store [env: UV_NATIVE_TLS=]
-    --no-native-tls
-    --system-certs            # Whether to load TLS certificates from the platform's native certificate store [env: UV_SYSTEM_CERTS=]
+    --system-certs            # Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]
     --no-system-certs
+    --tls-ca-store: string@"nu-complete uv sync tls_ca_store" # Choose CA stores for TLS [env: UV_TLS_CA_STORE=]
     --offline                 # Disable network access [env: UV_OFFLINE=]
     --no-offline
     --allow-insecure-host: string # Allow insecure connections to a host
     --preview                 # Whether to enable all experimental preview features [env: UV_PREVIEW=]
     --no-preview
     --preview-features: string # Enable experimental preview features
-    --isolated                # Avoid discovering a `pyproject.toml` or `uv.toml` file [env: UV_ISOLATED=]
+    --variants-target: path   # Read the target's supported wheel variant properties from a TOML file
     --show-settings           # Show the resolved settings for the current command
     --no-progress             # Hide all progress outputs [env: UV_NO_PROGRESS=]
     --no-installer-metadata   # Skip writing `uv` installer metadata files (e.g., `INSTALLER`, `REQUESTED`, and `direct_url.json`) to site-packages `.dist-info` directories [env: UV_NO_INSTALLER_METADATA=]
@@ -1236,12 +1208,12 @@ module completions {
     [ "only-managed" "managed" "system" "only-system" ]
   }
 
-  def "nu-complete uv lock python_fetch" [] {
-    [ "automatic" "manual" "never" ]
-  }
-
   def "nu-complete uv lock color" [] {
     [ "auto" "always" "never" ]
+  }
+
+  def "nu-complete uv lock tls_ca_store" [] {
+    [ "system" "bundled" ]
   }
 
   # Update the project's lockfile
@@ -1300,22 +1272,20 @@ module completions {
     --no-managed-python       # Disable use of uv-managed Python versions [env: UV_NO_MANAGED_PYTHON=]
     --allow-python-downloads  # Allow automatically downloading Python when required. [env: "UV_PYTHON_DOWNLOADS=auto"]
     --no-python-downloads     # Disable automatic downloads of Python. [env: "UV_PYTHON_DOWNLOADS=never"]
-    --python-fetch: string@"nu-complete uv lock python_fetch" # Deprecated option for configuring automatic Python downloads
     --quiet(-q)               # Use quiet output
     --verbose(-v)             # Use verbose output
     --no-color                # Disable colors
     --color: string@"nu-complete uv lock color" # Control the use of color in output
-    --native-tls              # (Deprecated: use `--system-certs` instead.) Whether to load TLS certificates from the platform's native certificate store [env: UV_NATIVE_TLS=]
-    --no-native-tls
-    --system-certs            # Whether to load TLS certificates from the platform's native certificate store [env: UV_SYSTEM_CERTS=]
+    --system-certs            # Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]
     --no-system-certs
+    --tls-ca-store: string@"nu-complete uv lock tls_ca_store" # Choose CA stores for TLS [env: UV_TLS_CA_STORE=]
     --offline                 # Disable network access [env: UV_OFFLINE=]
     --no-offline
     --allow-insecure-host: string # Allow insecure connections to a host
     --preview                 # Whether to enable all experimental preview features [env: UV_PREVIEW=]
     --no-preview
     --preview-features: string # Enable experimental preview features
-    --isolated                # Avoid discovering a `pyproject.toml` or `uv.toml` file [env: UV_ISOLATED=]
+    --variants-target: path   # Read the target's supported wheel variant properties from a TOML file
     --show-settings           # Show the resolved settings for the current command
     --no-progress             # Hide all progress outputs [env: UV_NO_PROGRESS=]
     --no-installer-metadata   # Skip writing `uv` installer metadata files (e.g., `INSTALLER`, `REQUESTED`, and `direct_url.json`) to site-packages `.dist-info` directories [env: UV_NO_INSTALLER_METADATA=]
@@ -1337,12 +1307,12 @@ module completions {
     [ "only-managed" "managed" "system" "only-system" ]
   }
 
-  def "nu-complete uv upgrade python_fetch" [] {
-    [ "automatic" "manual" "never" ]
-  }
-
   def "nu-complete uv upgrade color" [] {
     [ "auto" "always" "never" ]
+  }
+
+  def "nu-complete uv upgrade tls_ca_store" [] {
+    [ "system" "bundled" ]
   }
 
   # Upgrade a dependency in the project
@@ -1365,22 +1335,20 @@ module completions {
     --no-managed-python       # Disable use of uv-managed Python versions [env: UV_NO_MANAGED_PYTHON=]
     --allow-python-downloads  # Allow automatically downloading Python when required. [env: "UV_PYTHON_DOWNLOADS=auto"]
     --no-python-downloads     # Disable automatic downloads of Python. [env: "UV_PYTHON_DOWNLOADS=never"]
-    --python-fetch: string@"nu-complete uv upgrade python_fetch" # Deprecated option for configuring automatic Python downloads
     --quiet(-q)               # Use quiet output
     --verbose(-v)             # Use verbose output
     --no-color                # Disable colors
     --color: string@"nu-complete uv upgrade color" # Control the use of color in output
-    --native-tls              # (Deprecated: use `--system-certs` instead.) Whether to load TLS certificates from the platform's native certificate store [env: UV_NATIVE_TLS=]
-    --no-native-tls
-    --system-certs            # Whether to load TLS certificates from the platform's native certificate store [env: UV_SYSTEM_CERTS=]
+    --system-certs            # Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]
     --no-system-certs
+    --tls-ca-store: string@"nu-complete uv upgrade tls_ca_store" # Choose CA stores for TLS [env: UV_TLS_CA_STORE=]
     --offline                 # Disable network access [env: UV_OFFLINE=]
     --no-offline
     --allow-insecure-host: string # Allow insecure connections to a host
     --preview                 # Whether to enable all experimental preview features [env: UV_PREVIEW=]
     --no-preview
     --preview-features: string # Enable experimental preview features
-    --isolated                # Avoid discovering a `pyproject.toml` or `uv.toml` file [env: UV_ISOLATED=]
+    --variants-target: path   # Read the target's supported wheel variant properties from a TOML file
     --show-settings           # Show the resolved settings for the current command
     --no-progress             # Hide all progress outputs [env: UV_NO_PROGRESS=]
     --no-installer-metadata   # Skip writing `uv` installer metadata files (e.g., `INSTALLER`, `REQUESTED`, and `direct_url.json`) to site-packages `.dist-info` directories [env: UV_NO_INSTALLER_METADATA=]
@@ -1423,12 +1391,12 @@ module completions {
     [ "only-managed" "managed" "system" "only-system" ]
   }
 
-  def "nu-complete uv export python_fetch" [] {
-    [ "automatic" "manual" "never" ]
-  }
-
   def "nu-complete uv export color" [] {
     [ "auto" "always" "never" ]
+  }
+
+  def "nu-complete uv export tls_ca_store" [] {
+    [ "system" "bundled" ]
   }
 
   # Export the project's lockfile to an alternate format
@@ -1523,22 +1491,20 @@ module completions {
     --no-managed-python       # Disable use of uv-managed Python versions [env: UV_NO_MANAGED_PYTHON=]
     --allow-python-downloads  # Allow automatically downloading Python when required. [env: "UV_PYTHON_DOWNLOADS=auto"]
     --no-python-downloads     # Disable automatic downloads of Python. [env: "UV_PYTHON_DOWNLOADS=never"]
-    --python-fetch: string@"nu-complete uv export python_fetch" # Deprecated option for configuring automatic Python downloads
     --quiet(-q)               # Use quiet output
     --verbose(-v)             # Use verbose output
     --no-color                # Disable colors
     --color: string@"nu-complete uv export color" # Control the use of color in output
-    --native-tls              # (Deprecated: use `--system-certs` instead.) Whether to load TLS certificates from the platform's native certificate store [env: UV_NATIVE_TLS=]
-    --no-native-tls
-    --system-certs            # Whether to load TLS certificates from the platform's native certificate store [env: UV_SYSTEM_CERTS=]
+    --system-certs            # Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]
     --no-system-certs
+    --tls-ca-store: string@"nu-complete uv export tls_ca_store" # Choose CA stores for TLS [env: UV_TLS_CA_STORE=]
     --offline                 # Disable network access [env: UV_OFFLINE=]
     --no-offline
     --allow-insecure-host: string # Allow insecure connections to a host
     --preview                 # Whether to enable all experimental preview features [env: UV_PREVIEW=]
     --no-preview
     --preview-features: string # Enable experimental preview features
-    --isolated                # Avoid discovering a `pyproject.toml` or `uv.toml` file [env: UV_ISOLATED=]
+    --variants-target: path   # Read the target's supported wheel variant properties from a TOML file
     --show-settings           # Show the resolved settings for the current command
     --no-progress             # Hide all progress outputs [env: UV_NO_PROGRESS=]
     --no-installer-metadata   # Skip writing `uv` installer metadata files (e.g., `INSTALLER`, `REQUESTED`, and `direct_url.json`) to site-packages `.dist-info` directories [env: UV_NO_INSTALLER_METADATA=]
@@ -1584,12 +1550,12 @@ module completions {
     [ "only-managed" "managed" "system" "only-system" ]
   }
 
-  def "nu-complete uv tree python_fetch" [] {
-    [ "automatic" "manual" "never" ]
-  }
-
   def "nu-complete uv tree color" [] {
     [ "auto" "always" "never" ]
+  }
+
+  def "nu-complete uv tree tls_ca_store" [] {
+    [ "system" "bundled" ]
   }
 
   # Display the project's dependency tree
@@ -1661,22 +1627,20 @@ module completions {
     --no-managed-python       # Disable use of uv-managed Python versions [env: UV_NO_MANAGED_PYTHON=]
     --allow-python-downloads  # Allow automatically downloading Python when required. [env: "UV_PYTHON_DOWNLOADS=auto"]
     --no-python-downloads     # Disable automatic downloads of Python. [env: "UV_PYTHON_DOWNLOADS=never"]
-    --python-fetch: string@"nu-complete uv tree python_fetch" # Deprecated option for configuring automatic Python downloads
     --quiet(-q)               # Use quiet output
     --verbose(-v)             # Use verbose output
     --no-color                # Disable colors
     --color: string@"nu-complete uv tree color" # Control the use of color in output
-    --native-tls              # (Deprecated: use `--system-certs` instead.) Whether to load TLS certificates from the platform's native certificate store [env: UV_NATIVE_TLS=]
-    --no-native-tls
-    --system-certs            # Whether to load TLS certificates from the platform's native certificate store [env: UV_SYSTEM_CERTS=]
+    --system-certs            # Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]
     --no-system-certs
+    --tls-ca-store: string@"nu-complete uv tree tls_ca_store" # Choose CA stores for TLS [env: UV_TLS_CA_STORE=]
     --offline                 # Disable network access [env: UV_OFFLINE=]
     --no-offline
     --allow-insecure-host: string # Allow insecure connections to a host
     --preview                 # Whether to enable all experimental preview features [env: UV_PREVIEW=]
     --no-preview
     --preview-features: string # Enable experimental preview features
-    --isolated                # Avoid discovering a `pyproject.toml` or `uv.toml` file [env: UV_ISOLATED=]
+    --variants-target: path   # Read the target's supported wheel variant properties from a TOML file
     --show-settings           # Show the resolved settings for the current command
     --no-progress             # Hide all progress outputs [env: UV_NO_PROGRESS=]
     --no-installer-metadata   # Skip writing `uv` installer metadata files (e.g., `INSTALLER`, `REQUESTED`, and `direct_url.json`) to site-packages `.dist-info` directories [env: UV_NO_INSTALLER_METADATA=]
@@ -1690,12 +1654,12 @@ module completions {
     [ "only-managed" "managed" "system" "only-system" ]
   }
 
-  def "nu-complete uv format python_fetch" [] {
-    [ "automatic" "manual" "never" ]
-  }
-
   def "nu-complete uv format color" [] {
     [ "auto" "always" "never" ]
+  }
+
+  def "nu-complete uv format tls_ca_store" [] {
+    [ "system" "bundled" ]
   }
 
   # Format Python code in the project
@@ -1713,22 +1677,20 @@ module completions {
     --no-managed-python       # Disable use of uv-managed Python versions [env: UV_NO_MANAGED_PYTHON=]
     --allow-python-downloads  # Allow automatically downloading Python when required. [env: "UV_PYTHON_DOWNLOADS=auto"]
     --no-python-downloads     # Disable automatic downloads of Python. [env: "UV_PYTHON_DOWNLOADS=never"]
-    --python-fetch: string@"nu-complete uv format python_fetch" # Deprecated option for configuring automatic Python downloads
     --quiet(-q)               # Use quiet output
     --verbose(-v)             # Use verbose output
     --no-color                # Disable colors
     --color: string@"nu-complete uv format color" # Control the use of color in output
-    --native-tls              # (Deprecated: use `--system-certs` instead.) Whether to load TLS certificates from the platform's native certificate store [env: UV_NATIVE_TLS=]
-    --no-native-tls
-    --system-certs            # Whether to load TLS certificates from the platform's native certificate store [env: UV_SYSTEM_CERTS=]
+    --system-certs            # Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]
     --no-system-certs
+    --tls-ca-store: string@"nu-complete uv format tls_ca_store" # Choose CA stores for TLS [env: UV_TLS_CA_STORE=]
     --offline                 # Disable network access [env: UV_OFFLINE=]
     --no-offline
     --allow-insecure-host: string # Allow insecure connections to a host
     --preview                 # Whether to enable all experimental preview features [env: UV_PREVIEW=]
     --no-preview
     --preview-features: string # Enable experimental preview features
-    --isolated                # Avoid discovering a `pyproject.toml` or `uv.toml` file [env: UV_ISOLATED=]
+    --variants-target: path   # Read the target's supported wheel variant properties from a TOML file
     --show-settings           # Show the resolved settings for the current command
     --no-progress             # Hide all progress outputs [env: UV_NO_PROGRESS=]
     --no-installer-metadata   # Skip writing `uv` installer metadata files (e.g., `INSTALLER`, `REQUESTED`, and `direct_url.json`) to site-packages `.dist-info` directories [env: UV_NO_INSTALLER_METADATA=]
@@ -1767,12 +1729,12 @@ module completions {
     [ "only-managed" "managed" "system" "only-system" ]
   }
 
-  def "nu-complete uv check python_fetch" [] {
-    [ "automatic" "manual" "never" ]
-  }
-
   def "nu-complete uv check color" [] {
     [ "auto" "always" "never" ]
+  }
+
+  def "nu-complete uv check tls_ca_store" [] {
+    [ "system" "bundled" ]
   }
 
   # Run checks on the project
@@ -1855,21 +1817,20 @@ module completions {
     --no-managed-python       # Disable use of uv-managed Python versions [env: UV_NO_MANAGED_PYTHON=]
     --allow-python-downloads  # Allow automatically downloading Python when required. [env: "UV_PYTHON_DOWNLOADS=auto"]
     --no-python-downloads     # Disable automatic downloads of Python. [env: "UV_PYTHON_DOWNLOADS=never"]
-    --python-fetch: string@"nu-complete uv check python_fetch" # Deprecated option for configuring automatic Python downloads
     --quiet(-q)               # Use quiet output
     --verbose(-v)             # Use verbose output
     --no-color                # Disable colors
     --color: string@"nu-complete uv check color" # Control the use of color in output
-    --native-tls              # (Deprecated: use `--system-certs` instead.) Whether to load TLS certificates from the platform's native certificate store [env: UV_NATIVE_TLS=]
-    --no-native-tls
-    --system-certs            # Whether to load TLS certificates from the platform's native certificate store [env: UV_SYSTEM_CERTS=]
+    --system-certs            # Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]
     --no-system-certs
+    --tls-ca-store: string@"nu-complete uv check tls_ca_store" # Choose CA stores for TLS [env: UV_TLS_CA_STORE=]
     --offline                 # Disable network access [env: UV_OFFLINE=]
     --no-offline
     --allow-insecure-host: string # Allow insecure connections to a host
     --preview                 # Whether to enable all experimental preview features [env: UV_PREVIEW=]
     --no-preview
     --preview-features: string # Enable experimental preview features
+    --variants-target: path   # Read the target's supported wheel variant properties from a TOML file
     --show-settings           # Show the resolved settings for the current command
     --no-progress             # Hide all progress outputs [env: UV_NO_PROGRESS=]
     --no-installer-metadata   # Skip writing `uv` installer metadata files (e.g., `INSTALLER`, `REQUESTED`, and `direct_url.json`) to site-packages `.dist-info` directories [env: UV_NO_INSTALLER_METADATA=]
@@ -1919,12 +1880,12 @@ module completions {
     [ "only-managed" "managed" "system" "only-system" ]
   }
 
-  def "nu-complete uv audit python_fetch" [] {
-    [ "automatic" "manual" "never" ]
-  }
-
   def "nu-complete uv audit color" [] {
     [ "auto" "always" "never" ]
+  }
+
+  def "nu-complete uv audit tls_ca_store" [] {
+    [ "system" "bundled" ]
   }
 
   # Audit the project's dependencies
@@ -1990,21 +1951,19 @@ module completions {
     --no-managed-python       # Disable use of uv-managed Python versions [env: UV_NO_MANAGED_PYTHON=]
     --allow-python-downloads  # Allow automatically downloading Python when required. [env: "UV_PYTHON_DOWNLOADS=auto"]
     --no-python-downloads     # Disable automatic downloads of Python. [env: "UV_PYTHON_DOWNLOADS=never"]
-    --python-fetch: string@"nu-complete uv audit python_fetch" # Deprecated option for configuring automatic Python downloads
     --quiet(-q)               # Use quiet output
     --verbose(-v)             # Use verbose output
     --no-color                # Disable colors
     --color: string@"nu-complete uv audit color" # Control the use of color in output
-    --native-tls              # (Deprecated: use `--system-certs` instead.) Whether to load TLS certificates from the platform's native certificate store [env: UV_NATIVE_TLS=]
-    --no-native-tls
-    --system-certs            # Whether to load TLS certificates from the platform's native certificate store [env: UV_SYSTEM_CERTS=]
+    --system-certs            # Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]
     --no-system-certs
+    --tls-ca-store: string@"nu-complete uv audit tls_ca_store" # Choose CA stores for TLS [env: UV_TLS_CA_STORE=]
     --no-offline
     --allow-insecure-host: string # Allow insecure connections to a host
     --preview                 # Whether to enable all experimental preview features [env: UV_PREVIEW=]
     --no-preview
     --preview-features: string # Enable experimental preview features
-    --isolated                # Avoid discovering a `pyproject.toml` or `uv.toml` file [env: UV_ISOLATED=]
+    --variants-target: path   # Read the target's supported wheel variant properties from a TOML file
     --show-settings           # Show the resolved settings for the current command
     --no-progress             # Hide all progress outputs [env: UV_NO_PROGRESS=]
     --no-installer-metadata   # Skip writing `uv` installer metadata files (e.g., `INSTALLER`, `REQUESTED`, and `direct_url.json`) to site-packages `.dist-info` directories [env: UV_NO_INSTALLER_METADATA=]
@@ -2018,12 +1977,12 @@ module completions {
     [ "only-managed" "managed" "system" "only-system" ]
   }
 
-  def "nu-complete uv tool python_fetch" [] {
-    [ "automatic" "manual" "never" ]
-  }
-
   def "nu-complete uv tool color" [] {
     [ "auto" "always" "never" ]
+  }
+
+  def "nu-complete uv tool tls_ca_store" [] {
+    [ "system" "bundled" ]
   }
 
   # Run and install commands provided by Python packages
@@ -2035,22 +1994,20 @@ module completions {
     --no-managed-python       # Disable use of uv-managed Python versions [env: UV_NO_MANAGED_PYTHON=]
     --allow-python-downloads  # Allow automatically downloading Python when required. [env: "UV_PYTHON_DOWNLOADS=auto"]
     --no-python-downloads     # Disable automatic downloads of Python. [env: "UV_PYTHON_DOWNLOADS=never"]
-    --python-fetch: string@"nu-complete uv tool python_fetch" # Deprecated option for configuring automatic Python downloads
     --quiet(-q)               # Use quiet output
     --verbose(-v)             # Use verbose output
     --no-color                # Disable colors
     --color: string@"nu-complete uv tool color" # Control the use of color in output
-    --native-tls              # (Deprecated: use `--system-certs` instead.) Whether to load TLS certificates from the platform's native certificate store [env: UV_NATIVE_TLS=]
-    --no-native-tls
-    --system-certs            # Whether to load TLS certificates from the platform's native certificate store [env: UV_SYSTEM_CERTS=]
+    --system-certs            # Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]
     --no-system-certs
+    --tls-ca-store: string@"nu-complete uv tool tls_ca_store" # Choose CA stores for TLS [env: UV_TLS_CA_STORE=]
     --offline                 # Disable network access [env: UV_OFFLINE=]
     --no-offline
     --allow-insecure-host: string # Allow insecure connections to a host
     --preview                 # Whether to enable all experimental preview features [env: UV_PREVIEW=]
     --no-preview
     --preview-features: string # Enable experimental preview features
-    --isolated                # Avoid discovering a `pyproject.toml` or `uv.toml` file [env: UV_ISOLATED=]
+    --variants-target: path   # Read the target's supported wheel variant properties from a TOML file
     --show-settings           # Show the resolved settings for the current command
     --no-progress             # Hide all progress outputs [env: UV_NO_PROGRESS=]
     --no-installer-metadata   # Skip writing `uv` installer metadata files (e.g., `INSTALLER`, `REQUESTED`, and `direct_url.json`) to site-packages `.dist-info` directories [env: UV_NO_INSTALLER_METADATA=]
@@ -2100,12 +2057,12 @@ module completions {
     [ "only-managed" "managed" "system" "only-system" ]
   }
 
-  def "nu-complete uv tool run python_fetch" [] {
-    [ "automatic" "manual" "never" ]
-  }
-
   def "nu-complete uv tool run color" [] {
     [ "auto" "always" "never" ]
+  }
+
+  def "nu-complete uv tool run tls_ca_store" [] {
+    [ "system" "bundled" ]
   }
 
   # Run a command provided by a Python package
@@ -2176,21 +2133,20 @@ module completions {
     --no-managed-python       # Disable use of uv-managed Python versions [env: UV_NO_MANAGED_PYTHON=]
     --allow-python-downloads  # Allow automatically downloading Python when required. [env: "UV_PYTHON_DOWNLOADS=auto"]
     --no-python-downloads     # Disable automatic downloads of Python. [env: "UV_PYTHON_DOWNLOADS=never"]
-    --python-fetch: string@"nu-complete uv tool run python_fetch" # Deprecated option for configuring automatic Python downloads
     --quiet(-q)               # Use quiet output
     --verbose(-v)             # Use verbose output
     --no-color                # Disable colors
     --color: string@"nu-complete uv tool run color" # Control the use of color in output
-    --native-tls              # (Deprecated: use `--system-certs` instead.) Whether to load TLS certificates from the platform's native certificate store [env: UV_NATIVE_TLS=]
-    --no-native-tls
-    --system-certs            # Whether to load TLS certificates from the platform's native certificate store [env: UV_SYSTEM_CERTS=]
+    --system-certs            # Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]
     --no-system-certs
+    --tls-ca-store: string@"nu-complete uv tool run tls_ca_store" # Choose CA stores for TLS [env: UV_TLS_CA_STORE=]
     --offline                 # Disable network access [env: UV_OFFLINE=]
     --no-offline
     --allow-insecure-host: string # Allow insecure connections to a host
     --preview                 # Whether to enable all experimental preview features [env: UV_PREVIEW=]
     --no-preview
     --preview-features: string # Enable experimental preview features
+    --variants-target: path   # Read the target's supported wheel variant properties from a TOML file
     --show-settings           # Show the resolved settings for the current command
     --no-progress             # Hide all progress outputs [env: UV_NO_PROGRESS=]
     --no-installer-metadata   # Skip writing `uv` installer metadata files (e.g., `INSTALLER`, `REQUESTED`, and `direct_url.json`) to site-packages `.dist-info` directories [env: UV_NO_INSTALLER_METADATA=]
@@ -2240,12 +2196,12 @@ module completions {
     [ "only-managed" "managed" "system" "only-system" ]
   }
 
-  def "nu-complete uv tool uvx python_fetch" [] {
-    [ "automatic" "manual" "never" ]
-  }
-
   def "nu-complete uv tool uvx color" [] {
     [ "auto" "always" "never" ]
+  }
+
+  def "nu-complete uv tool uvx tls_ca_store" [] {
+    [ "system" "bundled" ]
   }
 
   # Run a command provided by a Python package.
@@ -2317,21 +2273,20 @@ module completions {
     --no-managed-python       # Disable use of uv-managed Python versions [env: UV_NO_MANAGED_PYTHON=]
     --allow-python-downloads  # Allow automatically downloading Python when required. [env: "UV_PYTHON_DOWNLOADS=auto"]
     --no-python-downloads     # Disable automatic downloads of Python. [env: "UV_PYTHON_DOWNLOADS=never"]
-    --python-fetch: string@"nu-complete uv tool uvx python_fetch" # Deprecated option for configuring automatic Python downloads
     --quiet(-q)               # Use quiet output
     --verbose(-v)             # Use verbose output
     --no-color                # Disable colors
     --color: string@"nu-complete uv tool uvx color" # Control the use of color in output
-    --native-tls              # (Deprecated: use `--system-certs` instead.) Whether to load TLS certificates from the platform's native certificate store [env: UV_NATIVE_TLS=]
-    --no-native-tls
-    --system-certs            # Whether to load TLS certificates from the platform's native certificate store [env: UV_SYSTEM_CERTS=]
+    --system-certs            # Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]
     --no-system-certs
+    --tls-ca-store: string@"nu-complete uv tool uvx tls_ca_store" # Choose CA stores for TLS [env: UV_TLS_CA_STORE=]
     --offline                 # Disable network access [env: UV_OFFLINE=]
     --no-offline
     --allow-insecure-host: string # Allow insecure connections to a host
     --preview                 # Whether to enable all experimental preview features [env: UV_PREVIEW=]
     --no-preview
     --preview-features: string # Enable experimental preview features
+    --variants-target: path   # Read the target's supported wheel variant properties from a TOML file
     --show-settings           # Show the resolved settings for the current command
     --no-progress             # Hide all progress outputs [env: UV_NO_PROGRESS=]
     --no-installer-metadata   # Skip writing `uv` installer metadata files (e.g., `INSTALLER`, `REQUESTED`, and `direct_url.json`) to site-packages `.dist-info` directories [env: UV_NO_INSTALLER_METADATA=]
@@ -2377,12 +2332,12 @@ module completions {
     [ "only-managed" "managed" "system" "only-system" ]
   }
 
-  def "nu-complete uv tool install python_fetch" [] {
-    [ "automatic" "manual" "never" ]
-  }
-
   def "nu-complete uv tool install color" [] {
     [ "auto" "always" "never" ]
+  }
+
+  def "nu-complete uv tool install tls_ca_store" [] {
+    [ "system" "bundled" ]
   }
 
   # Install commands provided by a Python package
@@ -2452,22 +2407,20 @@ module completions {
     --no-managed-python       # Disable use of uv-managed Python versions [env: UV_NO_MANAGED_PYTHON=]
     --allow-python-downloads  # Allow automatically downloading Python when required. [env: "UV_PYTHON_DOWNLOADS=auto"]
     --no-python-downloads     # Disable automatic downloads of Python. [env: "UV_PYTHON_DOWNLOADS=never"]
-    --python-fetch: string@"nu-complete uv tool install python_fetch" # Deprecated option for configuring automatic Python downloads
     --quiet(-q)               # Use quiet output
     --verbose(-v)             # Use verbose output
     --no-color                # Disable colors
     --color: string@"nu-complete uv tool install color" # Control the use of color in output
-    --native-tls              # (Deprecated: use `--system-certs` instead.) Whether to load TLS certificates from the platform's native certificate store [env: UV_NATIVE_TLS=]
-    --no-native-tls
-    --system-certs            # Whether to load TLS certificates from the platform's native certificate store [env: UV_SYSTEM_CERTS=]
+    --system-certs            # Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]
     --no-system-certs
+    --tls-ca-store: string@"nu-complete uv tool install tls_ca_store" # Choose CA stores for TLS [env: UV_TLS_CA_STORE=]
     --offline                 # Disable network access [env: UV_OFFLINE=]
     --no-offline
     --allow-insecure-host: string # Allow insecure connections to a host
     --preview                 # Whether to enable all experimental preview features [env: UV_PREVIEW=]
     --no-preview
     --preview-features: string # Enable experimental preview features
-    --isolated                # Avoid discovering a `pyproject.toml` or `uv.toml` file [env: UV_ISOLATED=]
+    --variants-target: path   # Read the target's supported wheel variant properties from a TOML file
     --show-settings           # Show the resolved settings for the current command
     --no-progress             # Hide all progress outputs [env: UV_NO_PROGRESS=]
     --no-installer-metadata   # Skip writing `uv` installer metadata files (e.g., `INSTALLER`, `REQUESTED`, and `direct_url.json`) to site-packages `.dist-info` directories [env: UV_NO_INSTALLER_METADATA=]
@@ -2510,12 +2463,12 @@ module completions {
     [ "only-managed" "managed" "system" "only-system" ]
   }
 
-  def "nu-complete uv tool upgrade python_fetch" [] {
-    [ "automatic" "manual" "never" ]
-  }
-
   def "nu-complete uv tool upgrade color" [] {
     [ "auto" "always" "never" ]
+  }
+
+  def "nu-complete uv tool upgrade tls_ca_store" [] {
+    [ "system" "bundled" ]
   }
 
   # Upgrade installed tools
@@ -2569,22 +2522,20 @@ module completions {
     --no-managed-python       # Disable use of uv-managed Python versions [env: UV_NO_MANAGED_PYTHON=]
     --allow-python-downloads  # Allow automatically downloading Python when required. [env: "UV_PYTHON_DOWNLOADS=auto"]
     --no-python-downloads     # Disable automatic downloads of Python. [env: "UV_PYTHON_DOWNLOADS=never"]
-    --python-fetch: string@"nu-complete uv tool upgrade python_fetch" # Deprecated option for configuring automatic Python downloads
     --quiet(-q)               # Use quiet output
     --verbose(-v)             # Use verbose output
     --no-color                # Disable colors
     --color: string@"nu-complete uv tool upgrade color" # Control the use of color in output
-    --native-tls              # (Deprecated: use `--system-certs` instead.) Whether to load TLS certificates from the platform's native certificate store [env: UV_NATIVE_TLS=]
-    --no-native-tls
-    --system-certs            # Whether to load TLS certificates from the platform's native certificate store [env: UV_SYSTEM_CERTS=]
+    --system-certs            # Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]
     --no-system-certs
+    --tls-ca-store: string@"nu-complete uv tool upgrade tls_ca_store" # Choose CA stores for TLS [env: UV_TLS_CA_STORE=]
     --offline                 # Disable network access [env: UV_OFFLINE=]
     --no-offline
     --allow-insecure-host: string # Allow insecure connections to a host
     --preview                 # Whether to enable all experimental preview features [env: UV_PREVIEW=]
     --no-preview
     --preview-features: string # Enable experimental preview features
-    --isolated                # Avoid discovering a `pyproject.toml` or `uv.toml` file [env: UV_ISOLATED=]
+    --variants-target: path   # Read the target's supported wheel variant properties from a TOML file
     --show-settings           # Show the resolved settings for the current command
     --no-progress             # Hide all progress outputs [env: UV_NO_PROGRESS=]
     --no-installer-metadata   # Skip writing `uv` installer metadata files (e.g., `INSTALLER`, `REQUESTED`, and `direct_url.json`) to site-packages `.dist-info` directories [env: UV_NO_INSTALLER_METADATA=]
@@ -2599,12 +2550,12 @@ module completions {
     [ "only-managed" "managed" "system" "only-system" ]
   }
 
-  def "nu-complete uv tool list python_fetch" [] {
-    [ "automatic" "manual" "never" ]
-  }
-
   def "nu-complete uv tool list color" [] {
     [ "auto" "always" "never" ]
+  }
+
+  def "nu-complete uv tool list tls_ca_store" [] {
+    [ "system" "bundled" ]
   }
 
   # List installed tools
@@ -2625,22 +2576,20 @@ module completions {
     --managed-python          # Require use of uv-managed Python versions [env: UV_MANAGED_PYTHON=]
     --no-managed-python       # Disable use of uv-managed Python versions [env: UV_NO_MANAGED_PYTHON=]
     --allow-python-downloads  # Allow automatically downloading Python when required. [env: "UV_PYTHON_DOWNLOADS=auto"]
-    --python-fetch: string@"nu-complete uv tool list python_fetch" # Deprecated option for configuring automatic Python downloads
     --quiet(-q)               # Use quiet output
     --verbose(-v)             # Use verbose output
     --no-color                # Disable colors
     --color: string@"nu-complete uv tool list color" # Control the use of color in output
-    --native-tls              # (Deprecated: use `--system-certs` instead.) Whether to load TLS certificates from the platform's native certificate store [env: UV_NATIVE_TLS=]
-    --no-native-tls
-    --system-certs            # Whether to load TLS certificates from the platform's native certificate store [env: UV_SYSTEM_CERTS=]
+    --system-certs            # Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]
     --no-system-certs
+    --tls-ca-store: string@"nu-complete uv tool list tls_ca_store" # Choose CA stores for TLS [env: UV_TLS_CA_STORE=]
     --offline                 # Disable network access [env: UV_OFFLINE=]
     --no-offline
     --allow-insecure-host: string # Allow insecure connections to a host
     --preview                 # Whether to enable all experimental preview features [env: UV_PREVIEW=]
     --no-preview
     --preview-features: string # Enable experimental preview features
-    --isolated                # Avoid discovering a `pyproject.toml` or `uv.toml` file [env: UV_ISOLATED=]
+    --variants-target: path   # Read the target's supported wheel variant properties from a TOML file
     --show-settings           # Show the resolved settings for the current command
     --no-progress             # Hide all progress outputs [env: UV_NO_PROGRESS=]
     --no-installer-metadata   # Skip writing `uv` installer metadata files (e.g., `INSTALLER`, `REQUESTED`, and `direct_url.json`) to site-packages `.dist-info` directories [env: UV_NO_INSTALLER_METADATA=]
@@ -2662,12 +2611,12 @@ module completions {
     [ "only-managed" "managed" "system" "only-system" ]
   }
 
-  def "nu-complete uv tool audit python_fetch" [] {
-    [ "automatic" "manual" "never" ]
-  }
-
   def "nu-complete uv tool audit color" [] {
     [ "auto" "always" "never" ]
+  }
+
+  def "nu-complete uv tool audit tls_ca_store" [] {
+    [ "system" "bundled" ]
   }
 
   # Audit installed tools and their dependencies
@@ -2686,21 +2635,19 @@ module completions {
     --no-managed-python       # Disable use of uv-managed Python versions [env: UV_NO_MANAGED_PYTHON=]
     --allow-python-downloads  # Allow automatically downloading Python when required. [env: "UV_PYTHON_DOWNLOADS=auto"]
     --no-python-downloads     # Disable automatic downloads of Python. [env: "UV_PYTHON_DOWNLOADS=never"]
-    --python-fetch: string@"nu-complete uv tool audit python_fetch" # Deprecated option for configuring automatic Python downloads
     --quiet(-q)               # Use quiet output
     --verbose(-v)             # Use verbose output
     --no-color                # Disable colors
     --color: string@"nu-complete uv tool audit color" # Control the use of color in output
-    --native-tls              # (Deprecated: use `--system-certs` instead.) Whether to load TLS certificates from the platform's native certificate store [env: UV_NATIVE_TLS=]
-    --no-native-tls
-    --system-certs            # Whether to load TLS certificates from the platform's native certificate store [env: UV_SYSTEM_CERTS=]
+    --system-certs            # Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]
     --no-system-certs
+    --tls-ca-store: string@"nu-complete uv tool audit tls_ca_store" # Choose CA stores for TLS [env: UV_TLS_CA_STORE=]
     --no-offline
     --allow-insecure-host: string # Allow insecure connections to a host
     --preview                 # Whether to enable all experimental preview features [env: UV_PREVIEW=]
     --no-preview
     --preview-features: string # Enable experimental preview features
-    --isolated                # Avoid discovering a `pyproject.toml` or `uv.toml` file [env: UV_ISOLATED=]
+    --variants-target: path   # Read the target's supported wheel variant properties from a TOML file
     --show-settings           # Show the resolved settings for the current command
     --no-progress             # Hide all progress outputs [env: UV_NO_PROGRESS=]
     --no-installer-metadata   # Skip writing `uv` installer metadata files (e.g., `INSTALLER`, `REQUESTED`, and `direct_url.json`) to site-packages `.dist-info` directories [env: UV_NO_INSTALLER_METADATA=]
@@ -2715,12 +2662,12 @@ module completions {
     [ "only-managed" "managed" "system" "only-system" ]
   }
 
-  def "nu-complete uv tool uninstall python_fetch" [] {
-    [ "automatic" "manual" "never" ]
-  }
-
   def "nu-complete uv tool uninstall color" [] {
     [ "auto" "always" "never" ]
+  }
+
+  def "nu-complete uv tool uninstall tls_ca_store" [] {
+    [ "system" "bundled" ]
   }
 
   # Uninstall a tool
@@ -2733,22 +2680,20 @@ module completions {
     --no-managed-python       # Disable use of uv-managed Python versions [env: UV_NO_MANAGED_PYTHON=]
     --allow-python-downloads  # Allow automatically downloading Python when required. [env: "UV_PYTHON_DOWNLOADS=auto"]
     --no-python-downloads     # Disable automatic downloads of Python. [env: "UV_PYTHON_DOWNLOADS=never"]
-    --python-fetch: string@"nu-complete uv tool uninstall python_fetch" # Deprecated option for configuring automatic Python downloads
     --quiet(-q)               # Use quiet output
     --verbose(-v)             # Use verbose output
     --no-color                # Disable colors
     --color: string@"nu-complete uv tool uninstall color" # Control the use of color in output
-    --native-tls              # (Deprecated: use `--system-certs` instead.) Whether to load TLS certificates from the platform's native certificate store [env: UV_NATIVE_TLS=]
-    --no-native-tls
-    --system-certs            # Whether to load TLS certificates from the platform's native certificate store [env: UV_SYSTEM_CERTS=]
+    --system-certs            # Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]
     --no-system-certs
+    --tls-ca-store: string@"nu-complete uv tool uninstall tls_ca_store" # Choose CA stores for TLS [env: UV_TLS_CA_STORE=]
     --offline                 # Disable network access [env: UV_OFFLINE=]
     --no-offline
     --allow-insecure-host: string # Allow insecure connections to a host
     --preview                 # Whether to enable all experimental preview features [env: UV_PREVIEW=]
     --no-preview
     --preview-features: string # Enable experimental preview features
-    --isolated                # Avoid discovering a `pyproject.toml` or `uv.toml` file [env: UV_ISOLATED=]
+    --variants-target: path   # Read the target's supported wheel variant properties from a TOML file
     --show-settings           # Show the resolved settings for the current command
     --no-progress             # Hide all progress outputs [env: UV_NO_PROGRESS=]
     --no-installer-metadata   # Skip writing `uv` installer metadata files (e.g., `INSTALLER`, `REQUESTED`, and `direct_url.json`) to site-packages `.dist-info` directories [env: UV_NO_INSTALLER_METADATA=]
@@ -2763,12 +2708,12 @@ module completions {
     [ "only-managed" "managed" "system" "only-system" ]
   }
 
-  def "nu-complete uv tool update-shell python_fetch" [] {
-    [ "automatic" "manual" "never" ]
-  }
-
   def "nu-complete uv tool update-shell color" [] {
     [ "auto" "always" "never" ]
+  }
+
+  def "nu-complete uv tool update-shell tls_ca_store" [] {
+    [ "system" "bundled" ]
   }
 
   # Ensure that the tool executable directory is on the `PATH`
@@ -2780,22 +2725,20 @@ module completions {
     --no-managed-python       # Disable use of uv-managed Python versions [env: UV_NO_MANAGED_PYTHON=]
     --allow-python-downloads  # Allow automatically downloading Python when required. [env: "UV_PYTHON_DOWNLOADS=auto"]
     --no-python-downloads     # Disable automatic downloads of Python. [env: "UV_PYTHON_DOWNLOADS=never"]
-    --python-fetch: string@"nu-complete uv tool update-shell python_fetch" # Deprecated option for configuring automatic Python downloads
     --quiet(-q)               # Use quiet output
     --verbose(-v)             # Use verbose output
     --no-color                # Disable colors
     --color: string@"nu-complete uv tool update-shell color" # Control the use of color in output
-    --native-tls              # (Deprecated: use `--system-certs` instead.) Whether to load TLS certificates from the platform's native certificate store [env: UV_NATIVE_TLS=]
-    --no-native-tls
-    --system-certs            # Whether to load TLS certificates from the platform's native certificate store [env: UV_SYSTEM_CERTS=]
+    --system-certs            # Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]
     --no-system-certs
+    --tls-ca-store: string@"nu-complete uv tool update-shell tls_ca_store" # Choose CA stores for TLS [env: UV_TLS_CA_STORE=]
     --offline                 # Disable network access [env: UV_OFFLINE=]
     --no-offline
     --allow-insecure-host: string # Allow insecure connections to a host
     --preview                 # Whether to enable all experimental preview features [env: UV_PREVIEW=]
     --no-preview
     --preview-features: string # Enable experimental preview features
-    --isolated                # Avoid discovering a `pyproject.toml` or `uv.toml` file [env: UV_ISOLATED=]
+    --variants-target: path   # Read the target's supported wheel variant properties from a TOML file
     --show-settings           # Show the resolved settings for the current command
     --no-progress             # Hide all progress outputs [env: UV_NO_PROGRESS=]
     --no-installer-metadata   # Skip writing `uv` installer metadata files (e.g., `INSTALLER`, `REQUESTED`, and `direct_url.json`) to site-packages `.dist-info` directories [env: UV_NO_INSTALLER_METADATA=]
@@ -2809,12 +2752,12 @@ module completions {
     [ "only-managed" "managed" "system" "only-system" ]
   }
 
-  def "nu-complete uv tool dir python_fetch" [] {
-    [ "automatic" "manual" "never" ]
-  }
-
   def "nu-complete uv tool dir color" [] {
     [ "auto" "always" "never" ]
+  }
+
+  def "nu-complete uv tool dir tls_ca_store" [] {
+    [ "system" "bundled" ]
   }
 
   # Show the path to the uv tools directory
@@ -2827,22 +2770,20 @@ module completions {
     --no-managed-python       # Disable use of uv-managed Python versions [env: UV_NO_MANAGED_PYTHON=]
     --allow-python-downloads  # Allow automatically downloading Python when required. [env: "UV_PYTHON_DOWNLOADS=auto"]
     --no-python-downloads     # Disable automatic downloads of Python. [env: "UV_PYTHON_DOWNLOADS=never"]
-    --python-fetch: string@"nu-complete uv tool dir python_fetch" # Deprecated option for configuring automatic Python downloads
     --quiet(-q)               # Use quiet output
     --verbose(-v)             # Use verbose output
     --no-color                # Disable colors
     --color: string@"nu-complete uv tool dir color" # Control the use of color in output
-    --native-tls              # (Deprecated: use `--system-certs` instead.) Whether to load TLS certificates from the platform's native certificate store [env: UV_NATIVE_TLS=]
-    --no-native-tls
-    --system-certs            # Whether to load TLS certificates from the platform's native certificate store [env: UV_SYSTEM_CERTS=]
+    --system-certs            # Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]
     --no-system-certs
+    --tls-ca-store: string@"nu-complete uv tool dir tls_ca_store" # Choose CA stores for TLS [env: UV_TLS_CA_STORE=]
     --offline                 # Disable network access [env: UV_OFFLINE=]
     --no-offline
     --allow-insecure-host: string # Allow insecure connections to a host
     --preview                 # Whether to enable all experimental preview features [env: UV_PREVIEW=]
     --no-preview
     --preview-features: string # Enable experimental preview features
-    --isolated                # Avoid discovering a `pyproject.toml` or `uv.toml` file [env: UV_ISOLATED=]
+    --variants-target: path   # Read the target's supported wheel variant properties from a TOML file
     --show-settings           # Show the resolved settings for the current command
     --no-progress             # Hide all progress outputs [env: UV_NO_PROGRESS=]
     --no-installer-metadata   # Skip writing `uv` installer metadata files (e.g., `INSTALLER`, `REQUESTED`, and `direct_url.json`) to site-packages `.dist-info` directories [env: UV_NO_INSTALLER_METADATA=]
@@ -2856,12 +2797,12 @@ module completions {
     [ "only-managed" "managed" "system" "only-system" ]
   }
 
-  def "nu-complete uv python python_fetch" [] {
-    [ "automatic" "manual" "never" ]
-  }
-
   def "nu-complete uv python color" [] {
     [ "auto" "always" "never" ]
+  }
+
+  def "nu-complete uv python tls_ca_store" [] {
+    [ "system" "bundled" ]
   }
 
   # Manage Python versions and installations
@@ -2873,22 +2814,20 @@ module completions {
     --no-managed-python       # Disable use of uv-managed Python versions [env: UV_NO_MANAGED_PYTHON=]
     --allow-python-downloads  # Allow automatically downloading Python when required. [env: "UV_PYTHON_DOWNLOADS=auto"]
     --no-python-downloads     # Disable automatic downloads of Python. [env: "UV_PYTHON_DOWNLOADS=never"]
-    --python-fetch: string@"nu-complete uv python python_fetch" # Deprecated option for configuring automatic Python downloads
     --quiet(-q)               # Use quiet output
     --verbose(-v)             # Use verbose output
     --no-color                # Disable colors
     --color: string@"nu-complete uv python color" # Control the use of color in output
-    --native-tls              # (Deprecated: use `--system-certs` instead.) Whether to load TLS certificates from the platform's native certificate store [env: UV_NATIVE_TLS=]
-    --no-native-tls
-    --system-certs            # Whether to load TLS certificates from the platform's native certificate store [env: UV_SYSTEM_CERTS=]
+    --system-certs            # Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]
     --no-system-certs
+    --tls-ca-store: string@"nu-complete uv python tls_ca_store" # Choose CA stores for TLS [env: UV_TLS_CA_STORE=]
     --offline                 # Disable network access [env: UV_OFFLINE=]
     --no-offline
     --allow-insecure-host: string # Allow insecure connections to a host
     --preview                 # Whether to enable all experimental preview features [env: UV_PREVIEW=]
     --no-preview
     --preview-features: string # Enable experimental preview features
-    --isolated                # Avoid discovering a `pyproject.toml` or `uv.toml` file [env: UV_ISOLATED=]
+    --variants-target: path   # Read the target's supported wheel variant properties from a TOML file
     --show-settings           # Show the resolved settings for the current command
     --no-progress             # Hide all progress outputs [env: UV_NO_PROGRESS=]
     --no-installer-metadata   # Skip writing `uv` installer metadata files (e.g., `INSTALLER`, `REQUESTED`, and `direct_url.json`) to site-packages `.dist-info` directories [env: UV_NO_INSTALLER_METADATA=]
@@ -2906,12 +2845,12 @@ module completions {
     [ "only-managed" "managed" "system" "only-system" ]
   }
 
-  def "nu-complete uv python list python_fetch" [] {
-    [ "automatic" "manual" "never" ]
-  }
-
   def "nu-complete uv python list color" [] {
     [ "auto" "always" "never" ]
+  }
+
+  def "nu-complete uv python list tls_ca_store" [] {
+    [ "system" "bundled" ]
   }
 
   # List the available Python installations
@@ -2931,22 +2870,20 @@ module completions {
     --no-managed-python       # Disable use of uv-managed Python versions [env: UV_NO_MANAGED_PYTHON=]
     --allow-python-downloads  # Allow automatically downloading Python when required. [env: "UV_PYTHON_DOWNLOADS=auto"]
     --no-python-downloads     # Disable automatic downloads of Python. [env: "UV_PYTHON_DOWNLOADS=never"]
-    --python-fetch: string@"nu-complete uv python list python_fetch" # Deprecated option for configuring automatic Python downloads
     --quiet(-q)               # Use quiet output
     --verbose(-v)             # Use verbose output
     --no-color                # Disable colors
     --color: string@"nu-complete uv python list color" # Control the use of color in output
-    --native-tls              # (Deprecated: use `--system-certs` instead.) Whether to load TLS certificates from the platform's native certificate store [env: UV_NATIVE_TLS=]
-    --no-native-tls
-    --system-certs            # Whether to load TLS certificates from the platform's native certificate store [env: UV_SYSTEM_CERTS=]
+    --system-certs            # Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]
     --no-system-certs
+    --tls-ca-store: string@"nu-complete uv python list tls_ca_store" # Choose CA stores for TLS [env: UV_TLS_CA_STORE=]
     --offline                 # Disable network access [env: UV_OFFLINE=]
     --no-offline
     --allow-insecure-host: string # Allow insecure connections to a host
     --preview                 # Whether to enable all experimental preview features [env: UV_PREVIEW=]
     --no-preview
     --preview-features: string # Enable experimental preview features
-    --isolated                # Avoid discovering a `pyproject.toml` or `uv.toml` file [env: UV_ISOLATED=]
+    --variants-target: path   # Read the target's supported wheel variant properties from a TOML file
     --show-settings           # Show the resolved settings for the current command
     --no-progress             # Hide all progress outputs [env: UV_NO_PROGRESS=]
     --no-installer-metadata   # Skip writing `uv` installer metadata files (e.g., `INSTALLER`, `REQUESTED`, and `direct_url.json`) to site-packages `.dist-info` directories [env: UV_NO_INSTALLER_METADATA=]
@@ -2961,12 +2898,12 @@ module completions {
     [ "only-managed" "managed" "system" "only-system" ]
   }
 
-  def "nu-complete uv python install python_fetch" [] {
-    [ "automatic" "manual" "never" ]
-  }
-
   def "nu-complete uv python install color" [] {
     [ "auto" "always" "never" ]
+  }
+
+  def "nu-complete uv python install tls_ca_store" [] {
+    [ "system" "bundled" ]
   }
 
   # Download and install Python versions
@@ -2994,22 +2931,20 @@ module completions {
     --no-managed-python       # Disable use of uv-managed Python versions [env: UV_NO_MANAGED_PYTHON=]
     --allow-python-downloads  # Allow automatically downloading Python when required. [env: "UV_PYTHON_DOWNLOADS=auto"]
     --no-python-downloads     # Disable automatic downloads of Python. [env: "UV_PYTHON_DOWNLOADS=never"]
-    --python-fetch: string@"nu-complete uv python install python_fetch" # Deprecated option for configuring automatic Python downloads
     --quiet(-q)               # Use quiet output
     --verbose(-v)             # Use verbose output
     --no-color                # Disable colors
     --color: string@"nu-complete uv python install color" # Control the use of color in output
-    --native-tls              # (Deprecated: use `--system-certs` instead.) Whether to load TLS certificates from the platform's native certificate store [env: UV_NATIVE_TLS=]
-    --no-native-tls
-    --system-certs            # Whether to load TLS certificates from the platform's native certificate store [env: UV_SYSTEM_CERTS=]
+    --system-certs            # Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]
     --no-system-certs
+    --tls-ca-store: string@"nu-complete uv python install tls_ca_store" # Choose CA stores for TLS [env: UV_TLS_CA_STORE=]
     --offline                 # Disable network access [env: UV_OFFLINE=]
     --no-offline
     --allow-insecure-host: string # Allow insecure connections to a host
     --preview                 # Whether to enable all experimental preview features [env: UV_PREVIEW=]
     --no-preview
     --preview-features: string # Enable experimental preview features
-    --isolated                # Avoid discovering a `pyproject.toml` or `uv.toml` file [env: UV_ISOLATED=]
+    --variants-target: path   # Read the target's supported wheel variant properties from a TOML file
     --show-settings           # Show the resolved settings for the current command
     --no-progress             # Hide all progress outputs [env: UV_NO_PROGRESS=]
     --no-installer-metadata   # Skip writing `uv` installer metadata files (e.g., `INSTALLER`, `REQUESTED`, and `direct_url.json`) to site-packages `.dist-info` directories [env: UV_NO_INSTALLER_METADATA=]
@@ -3024,12 +2959,12 @@ module completions {
     [ "only-managed" "managed" "system" "only-system" ]
   }
 
-  def "nu-complete uv python upgrade python_fetch" [] {
-    [ "automatic" "manual" "never" ]
-  }
-
   def "nu-complete uv python upgrade color" [] {
     [ "auto" "always" "never" ]
+  }
+
+  def "nu-complete uv python upgrade tls_ca_store" [] {
+    [ "system" "bundled" ]
   }
 
   # Upgrade installed Python versions
@@ -3050,22 +2985,20 @@ module completions {
     --no-managed-python       # Disable use of uv-managed Python versions [env: UV_NO_MANAGED_PYTHON=]
     --allow-python-downloads  # Allow automatically downloading Python when required. [env: "UV_PYTHON_DOWNLOADS=auto"]
     --no-python-downloads     # Disable automatic downloads of Python. [env: "UV_PYTHON_DOWNLOADS=never"]
-    --python-fetch: string@"nu-complete uv python upgrade python_fetch" # Deprecated option for configuring automatic Python downloads
     --quiet(-q)               # Use quiet output
     --verbose(-v)             # Use verbose output
     --no-color                # Disable colors
     --color: string@"nu-complete uv python upgrade color" # Control the use of color in output
-    --native-tls              # (Deprecated: use `--system-certs` instead.) Whether to load TLS certificates from the platform's native certificate store [env: UV_NATIVE_TLS=]
-    --no-native-tls
-    --system-certs            # Whether to load TLS certificates from the platform's native certificate store [env: UV_SYSTEM_CERTS=]
+    --system-certs            # Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]
     --no-system-certs
+    --tls-ca-store: string@"nu-complete uv python upgrade tls_ca_store" # Choose CA stores for TLS [env: UV_TLS_CA_STORE=]
     --offline                 # Disable network access [env: UV_OFFLINE=]
     --no-offline
     --allow-insecure-host: string # Allow insecure connections to a host
     --preview                 # Whether to enable all experimental preview features [env: UV_PREVIEW=]
     --no-preview
     --preview-features: string # Enable experimental preview features
-    --isolated                # Avoid discovering a `pyproject.toml` or `uv.toml` file [env: UV_ISOLATED=]
+    --variants-target: path   # Read the target's supported wheel variant properties from a TOML file
     --show-settings           # Show the resolved settings for the current command
     --no-progress             # Hide all progress outputs [env: UV_NO_PROGRESS=]
     --no-installer-metadata   # Skip writing `uv` installer metadata files (e.g., `INSTALLER`, `REQUESTED`, and `direct_url.json`) to site-packages `.dist-info` directories [env: UV_NO_INSTALLER_METADATA=]
@@ -3080,18 +3013,18 @@ module completions {
     [ "only-managed" "managed" "system" "only-system" ]
   }
 
-  def "nu-complete uv python find python_fetch" [] {
-    [ "automatic" "manual" "never" ]
-  }
-
   def "nu-complete uv python find color" [] {
     [ "auto" "always" "never" ]
+  }
+
+  def "nu-complete uv python find tls_ca_store" [] {
+    [ "system" "bundled" ]
   }
 
   # Search for a Python installation
   export extern "uv python find" [
     --no-project              # Avoid discovering a project or workspace
-    --system                  # Only find system Python interpreters
+    --system                  # Only find system Python interpreters [env: UV_PIP_SYSTEM_PYTHON=]
     --no-system
     --script: path            # Find the environment for a Python script, rather than the current project
     --show-version            # Show the Python version that would be used instead of the path to the interpreter
@@ -3104,22 +3037,20 @@ module completions {
     --no-managed-python       # Disable use of uv-managed Python versions [env: UV_NO_MANAGED_PYTHON=]
     --allow-python-downloads  # Allow automatically downloading Python when required. [env: "UV_PYTHON_DOWNLOADS=auto"]
     --no-python-downloads     # Disable automatic downloads of Python. [env: "UV_PYTHON_DOWNLOADS=never"]
-    --python-fetch: string@"nu-complete uv python find python_fetch" # Deprecated option for configuring automatic Python downloads
     --quiet(-q)               # Use quiet output
     --verbose(-v)             # Use verbose output
     --no-color                # Disable colors
     --color: string@"nu-complete uv python find color" # Control the use of color in output
-    --native-tls              # (Deprecated: use `--system-certs` instead.) Whether to load TLS certificates from the platform's native certificate store [env: UV_NATIVE_TLS=]
-    --no-native-tls
-    --system-certs            # Whether to load TLS certificates from the platform's native certificate store [env: UV_SYSTEM_CERTS=]
+    --system-certs            # Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]
     --no-system-certs
+    --tls-ca-store: string@"nu-complete uv python find tls_ca_store" # Choose CA stores for TLS [env: UV_TLS_CA_STORE=]
     --offline                 # Disable network access [env: UV_OFFLINE=]
     --no-offline
     --allow-insecure-host: string # Allow insecure connections to a host
     --preview                 # Whether to enable all experimental preview features [env: UV_PREVIEW=]
     --no-preview
     --preview-features: string # Enable experimental preview features
-    --isolated                # Avoid discovering a `pyproject.toml` or `uv.toml` file [env: UV_ISOLATED=]
+    --variants-target: path   # Read the target's supported wheel variant properties from a TOML file
     --show-settings           # Show the resolved settings for the current command
     --no-progress             # Hide all progress outputs [env: UV_NO_PROGRESS=]
     --no-installer-metadata   # Skip writing `uv` installer metadata files (e.g., `INSTALLER`, `REQUESTED`, and `direct_url.json`) to site-packages `.dist-info` directories [env: UV_NO_INSTALLER_METADATA=]
@@ -3134,12 +3065,12 @@ module completions {
     [ "only-managed" "managed" "system" "only-system" ]
   }
 
-  def "nu-complete uv python pin python_fetch" [] {
-    [ "automatic" "manual" "never" ]
-  }
-
   def "nu-complete uv python pin color" [] {
     [ "auto" "always" "never" ]
+  }
+
+  def "nu-complete uv python pin tls_ca_store" [] {
+    [ "system" "bundled" ]
   }
 
   # Pin to a specific Python version
@@ -3157,22 +3088,20 @@ module completions {
     --no-managed-python       # Disable use of uv-managed Python versions [env: UV_NO_MANAGED_PYTHON=]
     --allow-python-downloads  # Allow automatically downloading Python when required. [env: "UV_PYTHON_DOWNLOADS=auto"]
     --no-python-downloads     # Disable automatic downloads of Python. [env: "UV_PYTHON_DOWNLOADS=never"]
-    --python-fetch: string@"nu-complete uv python pin python_fetch" # Deprecated option for configuring automatic Python downloads
     --quiet(-q)               # Use quiet output
     --verbose(-v)             # Use verbose output
     --no-color                # Disable colors
     --color: string@"nu-complete uv python pin color" # Control the use of color in output
-    --native-tls              # (Deprecated: use `--system-certs` instead.) Whether to load TLS certificates from the platform's native certificate store [env: UV_NATIVE_TLS=]
-    --no-native-tls
-    --system-certs            # Whether to load TLS certificates from the platform's native certificate store [env: UV_SYSTEM_CERTS=]
+    --system-certs            # Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]
     --no-system-certs
+    --tls-ca-store: string@"nu-complete uv python pin tls_ca_store" # Choose CA stores for TLS [env: UV_TLS_CA_STORE=]
     --offline                 # Disable network access [env: UV_OFFLINE=]
     --no-offline
     --allow-insecure-host: string # Allow insecure connections to a host
     --preview                 # Whether to enable all experimental preview features [env: UV_PREVIEW=]
     --no-preview
     --preview-features: string # Enable experimental preview features
-    --isolated                # Avoid discovering a `pyproject.toml` or `uv.toml` file [env: UV_ISOLATED=]
+    --variants-target: path   # Read the target's supported wheel variant properties from a TOML file
     --show-settings           # Show the resolved settings for the current command
     --no-progress             # Hide all progress outputs [env: UV_NO_PROGRESS=]
     --no-installer-metadata   # Skip writing `uv` installer metadata files (e.g., `INSTALLER`, `REQUESTED`, and `direct_url.json`) to site-packages `.dist-info` directories [env: UV_NO_INSTALLER_METADATA=]
@@ -3187,12 +3116,12 @@ module completions {
     [ "only-managed" "managed" "system" "only-system" ]
   }
 
-  def "nu-complete uv python dir python_fetch" [] {
-    [ "automatic" "manual" "never" ]
-  }
-
   def "nu-complete uv python dir color" [] {
     [ "auto" "always" "never" ]
+  }
+
+  def "nu-complete uv python dir tls_ca_store" [] {
+    [ "system" "bundled" ]
   }
 
   # Show the uv Python installation directory
@@ -3205,22 +3134,20 @@ module completions {
     --no-managed-python       # Disable use of uv-managed Python versions [env: UV_NO_MANAGED_PYTHON=]
     --allow-python-downloads  # Allow automatically downloading Python when required. [env: "UV_PYTHON_DOWNLOADS=auto"]
     --no-python-downloads     # Disable automatic downloads of Python. [env: "UV_PYTHON_DOWNLOADS=never"]
-    --python-fetch: string@"nu-complete uv python dir python_fetch" # Deprecated option for configuring automatic Python downloads
     --quiet(-q)               # Use quiet output
     --verbose(-v)             # Use verbose output
     --no-color                # Disable colors
     --color: string@"nu-complete uv python dir color" # Control the use of color in output
-    --native-tls              # (Deprecated: use `--system-certs` instead.) Whether to load TLS certificates from the platform's native certificate store [env: UV_NATIVE_TLS=]
-    --no-native-tls
-    --system-certs            # Whether to load TLS certificates from the platform's native certificate store [env: UV_SYSTEM_CERTS=]
+    --system-certs            # Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]
     --no-system-certs
+    --tls-ca-store: string@"nu-complete uv python dir tls_ca_store" # Choose CA stores for TLS [env: UV_TLS_CA_STORE=]
     --offline                 # Disable network access [env: UV_OFFLINE=]
     --no-offline
     --allow-insecure-host: string # Allow insecure connections to a host
     --preview                 # Whether to enable all experimental preview features [env: UV_PREVIEW=]
     --no-preview
     --preview-features: string # Enable experimental preview features
-    --isolated                # Avoid discovering a `pyproject.toml` or `uv.toml` file [env: UV_ISOLATED=]
+    --variants-target: path   # Read the target's supported wheel variant properties from a TOML file
     --show-settings           # Show the resolved settings for the current command
     --no-progress             # Hide all progress outputs [env: UV_NO_PROGRESS=]
     --no-installer-metadata   # Skip writing `uv` installer metadata files (e.g., `INSTALLER`, `REQUESTED`, and `direct_url.json`) to site-packages `.dist-info` directories [env: UV_NO_INSTALLER_METADATA=]
@@ -3234,12 +3161,12 @@ module completions {
     [ "only-managed" "managed" "system" "only-system" ]
   }
 
-  def "nu-complete uv python uninstall python_fetch" [] {
-    [ "automatic" "manual" "never" ]
-  }
-
   def "nu-complete uv python uninstall color" [] {
     [ "auto" "always" "never" ]
+  }
+
+  def "nu-complete uv python uninstall tls_ca_store" [] {
+    [ "system" "bundled" ]
   }
 
   # Uninstall Python versions
@@ -3253,22 +3180,20 @@ module completions {
     --no-managed-python       # Disable use of uv-managed Python versions [env: UV_NO_MANAGED_PYTHON=]
     --allow-python-downloads  # Allow automatically downloading Python when required. [env: "UV_PYTHON_DOWNLOADS=auto"]
     --no-python-downloads     # Disable automatic downloads of Python. [env: "UV_PYTHON_DOWNLOADS=never"]
-    --python-fetch: string@"nu-complete uv python uninstall python_fetch" # Deprecated option for configuring automatic Python downloads
     --quiet(-q)               # Use quiet output
     --verbose(-v)             # Use verbose output
     --no-color                # Disable colors
     --color: string@"nu-complete uv python uninstall color" # Control the use of color in output
-    --native-tls              # (Deprecated: use `--system-certs` instead.) Whether to load TLS certificates from the platform's native certificate store [env: UV_NATIVE_TLS=]
-    --no-native-tls
-    --system-certs            # Whether to load TLS certificates from the platform's native certificate store [env: UV_SYSTEM_CERTS=]
+    --system-certs            # Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]
     --no-system-certs
+    --tls-ca-store: string@"nu-complete uv python uninstall tls_ca_store" # Choose CA stores for TLS [env: UV_TLS_CA_STORE=]
     --offline                 # Disable network access [env: UV_OFFLINE=]
     --no-offline
     --allow-insecure-host: string # Allow insecure connections to a host
     --preview                 # Whether to enable all experimental preview features [env: UV_PREVIEW=]
     --no-preview
     --preview-features: string # Enable experimental preview features
-    --isolated                # Avoid discovering a `pyproject.toml` or `uv.toml` file [env: UV_ISOLATED=]
+    --variants-target: path   # Read the target's supported wheel variant properties from a TOML file
     --show-settings           # Show the resolved settings for the current command
     --no-progress             # Hide all progress outputs [env: UV_NO_PROGRESS=]
     --no-installer-metadata   # Skip writing `uv` installer metadata files (e.g., `INSTALLER`, `REQUESTED`, and `direct_url.json`) to site-packages `.dist-info` directories [env: UV_NO_INSTALLER_METADATA=]
@@ -3283,12 +3208,12 @@ module completions {
     [ "only-managed" "managed" "system" "only-system" ]
   }
 
-  def "nu-complete uv python update-shell python_fetch" [] {
-    [ "automatic" "manual" "never" ]
-  }
-
   def "nu-complete uv python update-shell color" [] {
     [ "auto" "always" "never" ]
+  }
+
+  def "nu-complete uv python update-shell tls_ca_store" [] {
+    [ "system" "bundled" ]
   }
 
   # Ensure that the Python executable directory is on the `PATH`
@@ -3300,22 +3225,20 @@ module completions {
     --no-managed-python       # Disable use of uv-managed Python versions [env: UV_NO_MANAGED_PYTHON=]
     --allow-python-downloads  # Allow automatically downloading Python when required. [env: "UV_PYTHON_DOWNLOADS=auto"]
     --no-python-downloads     # Disable automatic downloads of Python. [env: "UV_PYTHON_DOWNLOADS=never"]
-    --python-fetch: string@"nu-complete uv python update-shell python_fetch" # Deprecated option for configuring automatic Python downloads
     --quiet(-q)               # Use quiet output
     --verbose(-v)             # Use verbose output
     --no-color                # Disable colors
     --color: string@"nu-complete uv python update-shell color" # Control the use of color in output
-    --native-tls              # (Deprecated: use `--system-certs` instead.) Whether to load TLS certificates from the platform's native certificate store [env: UV_NATIVE_TLS=]
-    --no-native-tls
-    --system-certs            # Whether to load TLS certificates from the platform's native certificate store [env: UV_SYSTEM_CERTS=]
+    --system-certs            # Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]
     --no-system-certs
+    --tls-ca-store: string@"nu-complete uv python update-shell tls_ca_store" # Choose CA stores for TLS [env: UV_TLS_CA_STORE=]
     --offline                 # Disable network access [env: UV_OFFLINE=]
     --no-offline
     --allow-insecure-host: string # Allow insecure connections to a host
     --preview                 # Whether to enable all experimental preview features [env: UV_PREVIEW=]
     --no-preview
     --preview-features: string # Enable experimental preview features
-    --isolated                # Avoid discovering a `pyproject.toml` or `uv.toml` file [env: UV_ISOLATED=]
+    --variants-target: path   # Read the target's supported wheel variant properties from a TOML file
     --show-settings           # Show the resolved settings for the current command
     --no-progress             # Hide all progress outputs [env: UV_NO_PROGRESS=]
     --no-installer-metadata   # Skip writing `uv` installer metadata files (e.g., `INSTALLER`, `REQUESTED`, and `direct_url.json`) to site-packages `.dist-info` directories [env: UV_NO_INSTALLER_METADATA=]
@@ -3329,12 +3252,12 @@ module completions {
     [ "only-managed" "managed" "system" "only-system" ]
   }
 
-  def "nu-complete uv pip python_fetch" [] {
-    [ "automatic" "manual" "never" ]
-  }
-
   def "nu-complete uv pip color" [] {
     [ "auto" "always" "never" ]
+  }
+
+  def "nu-complete uv pip tls_ca_store" [] {
+    [ "system" "bundled" ]
   }
 
   # Manage Python packages with a pip-compatible interface
@@ -3347,22 +3270,20 @@ module completions {
     --no-managed-python       # Disable use of uv-managed Python versions [env: UV_NO_MANAGED_PYTHON=]
     --allow-python-downloads  # Allow automatically downloading Python when required. [env: "UV_PYTHON_DOWNLOADS=auto"]
     --no-python-downloads     # Disable automatic downloads of Python. [env: "UV_PYTHON_DOWNLOADS=never"]
-    --python-fetch: string@"nu-complete uv pip python_fetch" # Deprecated option for configuring automatic Python downloads
     --quiet(-q)               # Use quiet output
     --verbose(-v)             # Use verbose output
     --no-color                # Disable colors
     --color: string@"nu-complete uv pip color" # Control the use of color in output
-    --native-tls              # (Deprecated: use `--system-certs` instead.) Whether to load TLS certificates from the platform's native certificate store [env: UV_NATIVE_TLS=]
-    --no-native-tls
-    --system-certs            # Whether to load TLS certificates from the platform's native certificate store [env: UV_SYSTEM_CERTS=]
+    --system-certs            # Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]
     --no-system-certs
+    --tls-ca-store: string@"nu-complete uv pip tls_ca_store" # Choose CA stores for TLS [env: UV_TLS_CA_STORE=]
     --offline                 # Disable network access [env: UV_OFFLINE=]
     --no-offline
     --allow-insecure-host: string # Allow insecure connections to a host
     --preview                 # Whether to enable all experimental preview features [env: UV_PREVIEW=]
     --no-preview
     --preview-features: string # Enable experimental preview features
-    --isolated                # Avoid discovering a `pyproject.toml` or `uv.toml` file [env: UV_ISOLATED=]
+    --variants-target: path   # Read the target's supported wheel variant properties from a TOML file
     --show-settings           # Show the resolved settings for the current command
     --no-progress             # Hide all progress outputs [env: UV_NO_PROGRESS=]
     --no-installer-metadata   # Skip writing `uv` installer metadata files (e.g., `INSTALLER`, `REQUESTED`, and `direct_url.json`) to site-packages `.dist-info` directories [env: UV_NO_INSTALLER_METADATA=]
@@ -3420,12 +3341,12 @@ module completions {
     [ "only-managed" "managed" "system" "only-system" ]
   }
 
-  def "nu-complete uv pip compile python_fetch" [] {
-    [ "automatic" "manual" "never" ]
-  }
-
   def "nu-complete uv pip compile color" [] {
     [ "auto" "always" "never" ]
+  }
+
+  def "nu-complete uv pip compile tls_ca_store" [] {
+    [ "system" "bundled" ]
   }
 
   # Compile a `requirements.in` file to a `requirements.txt` or `pylock.toml` file
@@ -3449,7 +3370,6 @@ module completions {
     --upgrade(-U)             # Allow package upgrades, ignoring pinned versions in any existing output file. Implies `--refresh`
     --no-upgrade
     --upgrade-package(-P): string # Allow upgrades for a specific package, ignoring pinned versions in any existing output file. Implies `--refresh-package`
-    --upgrade-group: string   # Allow upgrades for all packages in a dependency group, ignoring pinned versions in any existing output file
     --index-strategy: string@"nu-complete uv pip compile index_strategy" # The strategy to use when resolving against multiple index URLs
     --keyring-provider: string@"nu-complete uv pip compile keyring_provider" # Attempt to use `keyring` for authentication for index URLs
     --resolution: string@"nu-complete uv pip compile resolution" # The strategy to use when selecting between the different compatible versions for a given package requirement
@@ -3485,7 +3405,7 @@ module completions {
     --annotation-style: string@"nu-complete uv pip compile annotation_style" # The style of the annotation comments included in the output file, used to indicate the source of each package
     --custom-compile-command: string # The header comment to include at the top of the output file generated by `uv pip compile`
     --python(-p): string      # The Python interpreter to use during resolution.
-    --system                  # Install packages into the system Python environment
+    --system                  # Install packages into the system Python environment [env: UV_PIP_SYSTEM_PYTHON=]
     --no-system
     --generate-hashes         # Include distribution hashes in the output file
     --no-generate-hashes
@@ -3523,6 +3443,7 @@ module completions {
     --emit-options
     --no-emit-options
     --pip-args: string
+    --upgrade-group: string   # Allow upgrades for all packages in a dependency group, ignoring pinned versions in any existing output file
     --cert: path              # Path to a PEM-encoded CA certificate bundle
     --no-cache(-n)            # Avoid reading from or writing to the cache, instead using a temporary directory for the duration of the operation
     --cache-dir: path         # Path to the cache directory
@@ -3531,22 +3452,20 @@ module completions {
     --no-managed-python       # Disable use of uv-managed Python versions [env: UV_NO_MANAGED_PYTHON=]
     --allow-python-downloads  # Allow automatically downloading Python when required. [env: "UV_PYTHON_DOWNLOADS=auto"]
     --no-python-downloads     # Disable automatic downloads of Python. [env: "UV_PYTHON_DOWNLOADS=never"]
-    --python-fetch: string@"nu-complete uv pip compile python_fetch" # Deprecated option for configuring automatic Python downloads
     --quiet(-q)               # Use quiet output
     --verbose(-v)             # Use verbose output
     --no-color                # Disable colors
     --color: string@"nu-complete uv pip compile color" # Control the use of color in output
-    --native-tls              # (Deprecated: use `--system-certs` instead.) Whether to load TLS certificates from the platform's native certificate store [env: UV_NATIVE_TLS=]
-    --no-native-tls
-    --system-certs            # Whether to load TLS certificates from the platform's native certificate store [env: UV_SYSTEM_CERTS=]
+    --system-certs            # Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]
     --no-system-certs
+    --tls-ca-store: string@"nu-complete uv pip compile tls_ca_store" # Choose CA stores for TLS [env: UV_TLS_CA_STORE=]
     --offline                 # Disable network access [env: UV_OFFLINE=]
     --no-offline
     --allow-insecure-host: string # Allow insecure connections to a host
     --preview                 # Whether to enable all experimental preview features [env: UV_PREVIEW=]
     --no-preview
     --preview-features: string # Enable experimental preview features
-    --isolated                # Avoid discovering a `pyproject.toml` or `uv.toml` file [env: UV_ISOLATED=]
+    --variants-target: path   # Read the target's supported wheel variant properties from a TOML file
     --show-settings           # Show the resolved settings for the current command
     --no-progress             # Hide all progress outputs [env: UV_NO_PROGRESS=]
     --no-installer-metadata   # Skip writing `uv` installer metadata files (e.g., `INSTALLER`, `REQUESTED`, and `direct_url.json`) to site-packages `.dist-info` directories [env: UV_NO_INSTALLER_METADATA=]
@@ -3584,12 +3503,12 @@ module completions {
     [ "only-managed" "managed" "system" "only-system" ]
   }
 
-  def "nu-complete uv pip sync python_fetch" [] {
-    [ "automatic" "manual" "never" ]
-  }
-
   def "nu-complete uv pip sync color" [] {
     [ "auto" "always" "never" ]
+  }
+
+  def "nu-complete uv pip sync tls_ca_store" [] {
+    [ "system" "bundled" ]
   }
 
   # Sync an environment with a `requirements.txt` or `pylock.toml` file
@@ -3632,7 +3551,7 @@ module completions {
     --require-build-hashes    # Require hashes for all build dependencies
     --no-require-build-hashes
     --python(-p): string      # The Python interpreter into which packages should be installed.
-    --system                  # Install packages into the system Python environment
+    --system                  # Install packages into the system Python environment [env: UV_PIP_SYSTEM_PYTHON=]
     --no-system
     --break-system-packages   # Allow uv to modify an `EXTERNALLY-MANAGED` Python installation
     --no-break-system-packages
@@ -3667,22 +3586,20 @@ module completions {
     --no-managed-python       # Disable use of uv-managed Python versions [env: UV_NO_MANAGED_PYTHON=]
     --allow-python-downloads  # Allow automatically downloading Python when required. [env: "UV_PYTHON_DOWNLOADS=auto"]
     --no-python-downloads     # Disable automatic downloads of Python. [env: "UV_PYTHON_DOWNLOADS=never"]
-    --python-fetch: string@"nu-complete uv pip sync python_fetch" # Deprecated option for configuring automatic Python downloads
     --quiet(-q)               # Use quiet output
     --verbose(-v)             # Use verbose output
     --no-color                # Disable colors
     --color: string@"nu-complete uv pip sync color" # Control the use of color in output
-    --native-tls              # (Deprecated: use `--system-certs` instead.) Whether to load TLS certificates from the platform's native certificate store [env: UV_NATIVE_TLS=]
-    --no-native-tls
-    --system-certs            # Whether to load TLS certificates from the platform's native certificate store [env: UV_SYSTEM_CERTS=]
+    --system-certs            # Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]
     --no-system-certs
+    --tls-ca-store: string@"nu-complete uv pip sync tls_ca_store" # Choose CA stores for TLS [env: UV_TLS_CA_STORE=]
     --offline                 # Disable network access [env: UV_OFFLINE=]
     --no-offline
     --allow-insecure-host: string # Allow insecure connections to a host
     --preview                 # Whether to enable all experimental preview features [env: UV_PREVIEW=]
     --no-preview
     --preview-features: string # Enable experimental preview features
-    --isolated                # Avoid discovering a `pyproject.toml` or `uv.toml` file [env: UV_ISOLATED=]
+    --variants-target: path   # Read the target's supported wheel variant properties from a TOML file
     --show-settings           # Show the resolved settings for the current command
     --no-progress             # Hide all progress outputs [env: UV_NO_PROGRESS=]
     --no-installer-metadata   # Skip writing `uv` installer metadata files (e.g., `INSTALLER`, `REQUESTED`, and `direct_url.json`) to site-packages `.dist-info` directories [env: UV_NO_INSTALLER_METADATA=]
@@ -3732,12 +3649,12 @@ module completions {
     [ "only-managed" "managed" "system" "only-system" ]
   }
 
-  def "nu-complete uv pip install python_fetch" [] {
-    [ "automatic" "manual" "never" ]
-  }
-
   def "nu-complete uv pip install color" [] {
     [ "auto" "always" "never" ]
+  }
+
+  def "nu-complete uv pip install tls_ca_store" [] {
+    [ "system" "bundled" ]
   }
 
   # Install packages into an environment
@@ -3763,7 +3680,6 @@ module completions {
     --upgrade(-U)             # Allow package upgrades, ignoring pinned versions in any existing output file. Implies `--refresh`
     --no-upgrade
     --upgrade-package(-P): string # Allow upgrades for a specific package, ignoring pinned versions in any existing output file. Implies `--refresh-package`
-    --upgrade-group: string   # Allow upgrades for all packages in a dependency group, ignoring pinned versions in any existing output file
     --reinstall               # Reinstall all packages, regardless of whether they're already installed. Implies `--refresh`
     --no-reinstall
     --reinstall-package: string # Reinstall a specific package, regardless of whether it's already installed. Implies `--refresh-package`
@@ -3798,7 +3714,7 @@ module completions {
     --require-build-hashes    # Require hashes for all build dependencies
     --no-require-build-hashes
     --python(-p): string      # The Python interpreter into which packages should be installed.
-    --system                  # Install packages into the system Python environment
+    --system                  # Install packages into the system Python environment [env: UV_PIP_SYSTEM_PYTHON=]
     --no-system
     --break-system-packages   # Allow uv to modify an `EXTERNALLY-MANAGED` Python installation
     --no-break-system-packages
@@ -3820,6 +3736,7 @@ module completions {
     --torch-backend: string@"nu-complete uv pip install torch_backend" # The backend to use when fetching packages in the PyTorch ecosystem (e.g., `cpu`, `cu126`, or `auto`)
     --disable-pip-version-check
     --user
+    --upgrade-group: string   # Allow upgrades for all packages in a dependency group, ignoring pinned versions in any existing output file
     --cert: path              # Path to a PEM-encoded CA certificate bundle
     --no-cache(-n)            # Avoid reading from or writing to the cache, instead using a temporary directory for the duration of the operation
     --cache-dir: path         # Path to the cache directory
@@ -3828,22 +3745,20 @@ module completions {
     --no-managed-python       # Disable use of uv-managed Python versions [env: UV_NO_MANAGED_PYTHON=]
     --allow-python-downloads  # Allow automatically downloading Python when required. [env: "UV_PYTHON_DOWNLOADS=auto"]
     --no-python-downloads     # Disable automatic downloads of Python. [env: "UV_PYTHON_DOWNLOADS=never"]
-    --python-fetch: string@"nu-complete uv pip install python_fetch" # Deprecated option for configuring automatic Python downloads
     --quiet(-q)               # Use quiet output
     --verbose(-v)             # Use verbose output
     --no-color                # Disable colors
     --color: string@"nu-complete uv pip install color" # Control the use of color in output
-    --native-tls              # (Deprecated: use `--system-certs` instead.) Whether to load TLS certificates from the platform's native certificate store [env: UV_NATIVE_TLS=]
-    --no-native-tls
-    --system-certs            # Whether to load TLS certificates from the platform's native certificate store [env: UV_SYSTEM_CERTS=]
+    --system-certs            # Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]
     --no-system-certs
+    --tls-ca-store: string@"nu-complete uv pip install tls_ca_store" # Choose CA stores for TLS [env: UV_TLS_CA_STORE=]
     --offline                 # Disable network access [env: UV_OFFLINE=]
     --no-offline
     --allow-insecure-host: string # Allow insecure connections to a host
     --preview                 # Whether to enable all experimental preview features [env: UV_PREVIEW=]
     --no-preview
     --preview-features: string # Enable experimental preview features
-    --isolated                # Avoid discovering a `pyproject.toml` or `uv.toml` file [env: UV_ISOLATED=]
+    --variants-target: path   # Read the target's supported wheel variant properties from a TOML file
     --show-settings           # Show the resolved settings for the current command
     --no-progress             # Hide all progress outputs [env: UV_NO_PROGRESS=]
     --no-installer-metadata   # Skip writing `uv` installer metadata files (e.g., `INSTALLER`, `REQUESTED`, and `direct_url.json`) to site-packages `.dist-info` directories [env: UV_NO_INSTALLER_METADATA=]
@@ -3862,12 +3777,12 @@ module completions {
     [ "only-managed" "managed" "system" "only-system" ]
   }
 
-  def "nu-complete uv pip uninstall python_fetch" [] {
-    [ "automatic" "manual" "never" ]
-  }
-
   def "nu-complete uv pip uninstall color" [] {
     [ "auto" "always" "never" ]
+  }
+
+  def "nu-complete uv pip uninstall tls_ca_store" [] {
+    [ "system" "bundled" ]
   }
 
   # Uninstall packages from an environment
@@ -3875,7 +3790,7 @@ module completions {
     --requirements(-r): path  # Uninstall the packages listed in the given files
     --python(-p): string      # The Python interpreter from which packages should be uninstalled.
     --keyring-provider: string@"nu-complete uv pip uninstall keyring_provider" # Attempt to use `keyring` for authentication for remote requirements files
-    --system                  # Use the system Python to uninstall packages
+    --system                  # Use the system Python to uninstall packages [env: UV_PIP_SYSTEM_PYTHON=]
     --no-system
     --break-system-packages   # Allow uv to modify an `EXTERNALLY-MANAGED` Python installation
     --no-break-system-packages
@@ -3892,22 +3807,20 @@ module completions {
     --no-managed-python       # Disable use of uv-managed Python versions [env: UV_NO_MANAGED_PYTHON=]
     --allow-python-downloads  # Allow automatically downloading Python when required. [env: "UV_PYTHON_DOWNLOADS=auto"]
     --no-python-downloads     # Disable automatic downloads of Python. [env: "UV_PYTHON_DOWNLOADS=never"]
-    --python-fetch: string@"nu-complete uv pip uninstall python_fetch" # Deprecated option for configuring automatic Python downloads
     --quiet(-q)               # Use quiet output
     --verbose(-v)             # Use verbose output
     --no-color                # Disable colors
     --color: string@"nu-complete uv pip uninstall color" # Control the use of color in output
-    --native-tls              # (Deprecated: use `--system-certs` instead.) Whether to load TLS certificates from the platform's native certificate store [env: UV_NATIVE_TLS=]
-    --no-native-tls
-    --system-certs            # Whether to load TLS certificates from the platform's native certificate store [env: UV_SYSTEM_CERTS=]
+    --system-certs            # Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]
     --no-system-certs
+    --tls-ca-store: string@"nu-complete uv pip uninstall tls_ca_store" # Choose CA stores for TLS [env: UV_TLS_CA_STORE=]
     --offline                 # Disable network access [env: UV_OFFLINE=]
     --no-offline
     --allow-insecure-host: string # Allow insecure connections to a host
     --preview                 # Whether to enable all experimental preview features [env: UV_PREVIEW=]
     --no-preview
     --preview-features: string # Enable experimental preview features
-    --isolated                # Avoid discovering a `pyproject.toml` or `uv.toml` file [env: UV_ISOLATED=]
+    --variants-target: path   # Read the target's supported wheel variant properties from a TOML file
     --show-settings           # Show the resolved settings for the current command
     --no-progress             # Hide all progress outputs [env: UV_NO_PROGRESS=]
     --no-installer-metadata   # Skip writing `uv` installer metadata files (e.g., `INSTALLER`, `REQUESTED`, and `direct_url.json`) to site-packages `.dist-info` directories [env: UV_NO_INSTALLER_METADATA=]
@@ -3922,12 +3835,12 @@ module completions {
     [ "only-managed" "managed" "system" "only-system" ]
   }
 
-  def "nu-complete uv pip freeze python_fetch" [] {
-    [ "automatic" "manual" "never" ]
-  }
-
   def "nu-complete uv pip freeze color" [] {
     [ "auto" "always" "never" ]
+  }
+
+  def "nu-complete uv pip freeze tls_ca_store" [] {
+    [ "system" "bundled" ]
   }
 
   # List, in requirements format, packages installed in an environment
@@ -3938,7 +3851,7 @@ module completions {
     --no-strict
     --python(-p): string      # The Python interpreter for which packages should be listed.
     --path: path              # Restrict to the specified installation path for listing packages (can be used multiple times)
-    --system                  # List packages in the system Python environment
+    --system                  # List packages in the system Python environment [env: UV_PIP_SYSTEM_PYTHON=]
     --no-system
     --target(-t): path        # List packages from the specified `--target` directory
     --prefix: path            # List packages from the specified `--prefix` directory
@@ -3951,22 +3864,20 @@ module completions {
     --no-managed-python       # Disable use of uv-managed Python versions [env: UV_NO_MANAGED_PYTHON=]
     --allow-python-downloads  # Allow automatically downloading Python when required. [env: "UV_PYTHON_DOWNLOADS=auto"]
     --no-python-downloads     # Disable automatic downloads of Python. [env: "UV_PYTHON_DOWNLOADS=never"]
-    --python-fetch: string@"nu-complete uv pip freeze python_fetch" # Deprecated option for configuring automatic Python downloads
     --quiet(-q)               # Use quiet output
     --verbose(-v)             # Use verbose output
     --no-color                # Disable colors
     --color: string@"nu-complete uv pip freeze color" # Control the use of color in output
-    --native-tls              # (Deprecated: use `--system-certs` instead.) Whether to load TLS certificates from the platform's native certificate store [env: UV_NATIVE_TLS=]
-    --no-native-tls
-    --system-certs            # Whether to load TLS certificates from the platform's native certificate store [env: UV_SYSTEM_CERTS=]
+    --system-certs            # Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]
     --no-system-certs
+    --tls-ca-store: string@"nu-complete uv pip freeze tls_ca_store" # Choose CA stores for TLS [env: UV_TLS_CA_STORE=]
     --offline                 # Disable network access [env: UV_OFFLINE=]
     --no-offline
     --allow-insecure-host: string # Allow insecure connections to a host
     --preview                 # Whether to enable all experimental preview features [env: UV_PREVIEW=]
     --no-preview
     --preview-features: string # Enable experimental preview features
-    --isolated                # Avoid discovering a `pyproject.toml` or `uv.toml` file [env: UV_ISOLATED=]
+    --variants-target: path   # Read the target's supported wheel variant properties from a TOML file
     --show-settings           # Show the resolved settings for the current command
     --no-progress             # Hide all progress outputs [env: UV_NO_PROGRESS=]
     --no-installer-metadata   # Skip writing `uv` installer metadata files (e.g., `INSTALLER`, `REQUESTED`, and `direct_url.json`) to site-packages `.dist-info` directories [env: UV_NO_INSTALLER_METADATA=]
@@ -3992,12 +3903,12 @@ module completions {
     [ "only-managed" "managed" "system" "only-system" ]
   }
 
-  def "nu-complete uv pip list python_fetch" [] {
-    [ "automatic" "manual" "never" ]
-  }
-
   def "nu-complete uv pip list color" [] {
     [ "auto" "always" "never" ]
+  }
+
+  def "nu-complete uv pip list tls_ca_store" [] {
+    [ "system" "bundled" ]
   }
 
   # List, in tabular format, packages installed in an environment
@@ -4021,7 +3932,7 @@ module completions {
     --exclude-newer: string   # Limit candidate packages to those that were uploaded prior to the given date
     --exclude-newer-package: string # Limit candidate packages for specific packages to those that were uploaded prior to the given date
     --python(-p): string      # The Python interpreter for which packages should be listed.
-    --system                  # List packages in the system Python environment
+    --system                  # List packages in the system Python environment [env: UV_PIP_SYSTEM_PYTHON=]
     --no-system
     --target(-t): path        # List packages from the specified `--target` directory
     --prefix: path            # List packages from the specified `--prefix` directory
@@ -4034,22 +3945,20 @@ module completions {
     --no-managed-python       # Disable use of uv-managed Python versions [env: UV_NO_MANAGED_PYTHON=]
     --allow-python-downloads  # Allow automatically downloading Python when required. [env: "UV_PYTHON_DOWNLOADS=auto"]
     --no-python-downloads     # Disable automatic downloads of Python. [env: "UV_PYTHON_DOWNLOADS=never"]
-    --python-fetch: string@"nu-complete uv pip list python_fetch" # Deprecated option for configuring automatic Python downloads
     --quiet(-q)               # Use quiet output
     --verbose(-v)             # Use verbose output
     --no-color                # Disable colors
     --color: string@"nu-complete uv pip list color" # Control the use of color in output
-    --native-tls              # (Deprecated: use `--system-certs` instead.) Whether to load TLS certificates from the platform's native certificate store [env: UV_NATIVE_TLS=]
-    --no-native-tls
-    --system-certs            # Whether to load TLS certificates from the platform's native certificate store [env: UV_SYSTEM_CERTS=]
+    --system-certs            # Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]
     --no-system-certs
+    --tls-ca-store: string@"nu-complete uv pip list tls_ca_store" # Choose CA stores for TLS [env: UV_TLS_CA_STORE=]
     --offline                 # Disable network access [env: UV_OFFLINE=]
     --no-offline
     --allow-insecure-host: string # Allow insecure connections to a host
     --preview                 # Whether to enable all experimental preview features [env: UV_PREVIEW=]
     --no-preview
     --preview-features: string # Enable experimental preview features
-    --isolated                # Avoid discovering a `pyproject.toml` or `uv.toml` file [env: UV_ISOLATED=]
+    --variants-target: path   # Read the target's supported wheel variant properties from a TOML file
     --show-settings           # Show the resolved settings for the current command
     --no-progress             # Hide all progress outputs [env: UV_NO_PROGRESS=]
     --no-installer-metadata   # Skip writing `uv` installer metadata files (e.g., `INSTALLER`, `REQUESTED`, and `direct_url.json`) to site-packages `.dist-info` directories [env: UV_NO_INSTALLER_METADATA=]
@@ -4063,12 +3972,12 @@ module completions {
     [ "only-managed" "managed" "system" "only-system" ]
   }
 
-  def "nu-complete uv pip show python_fetch" [] {
-    [ "automatic" "manual" "never" ]
-  }
-
   def "nu-complete uv pip show color" [] {
     [ "auto" "always" "never" ]
+  }
+
+  def "nu-complete uv pip show tls_ca_store" [] {
+    [ "system" "bundled" ]
   }
 
   # Show information about one or more installed packages
@@ -4077,7 +3986,7 @@ module completions {
     --no-strict
     --files(-f)               # Show the full list of installed files for each package
     --python(-p): string      # The Python interpreter to find the package in.
-    --system                  # Show a package in the system Python environment
+    --system                  # Show a package in the system Python environment [env: UV_PIP_SYSTEM_PYTHON=]
     --no-system
     --target(-t): path        # Show a package from the specified `--target` directory
     --prefix: path            # Show a package from the specified `--prefix` directory
@@ -4090,22 +3999,20 @@ module completions {
     --no-managed-python       # Disable use of uv-managed Python versions [env: UV_NO_MANAGED_PYTHON=]
     --allow-python-downloads  # Allow automatically downloading Python when required. [env: "UV_PYTHON_DOWNLOADS=auto"]
     --no-python-downloads     # Disable automatic downloads of Python. [env: "UV_PYTHON_DOWNLOADS=never"]
-    --python-fetch: string@"nu-complete uv pip show python_fetch" # Deprecated option for configuring automatic Python downloads
     --quiet(-q)               # Use quiet output
     --verbose(-v)             # Use verbose output
     --no-color                # Disable colors
     --color: string@"nu-complete uv pip show color" # Control the use of color in output
-    --native-tls              # (Deprecated: use `--system-certs` instead.) Whether to load TLS certificates from the platform's native certificate store [env: UV_NATIVE_TLS=]
-    --no-native-tls
-    --system-certs            # Whether to load TLS certificates from the platform's native certificate store [env: UV_SYSTEM_CERTS=]
+    --system-certs            # Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]
     --no-system-certs
+    --tls-ca-store: string@"nu-complete uv pip show tls_ca_store" # Choose CA stores for TLS [env: UV_TLS_CA_STORE=]
     --offline                 # Disable network access [env: UV_OFFLINE=]
     --no-offline
     --allow-insecure-host: string # Allow insecure connections to a host
     --preview                 # Whether to enable all experimental preview features [env: UV_PREVIEW=]
     --no-preview
     --preview-features: string # Enable experimental preview features
-    --isolated                # Avoid discovering a `pyproject.toml` or `uv.toml` file [env: UV_ISOLATED=]
+    --variants-target: path   # Read the target's supported wheel variant properties from a TOML file
     --show-settings           # Show the resolved settings for the current command
     --no-progress             # Hide all progress outputs [env: UV_NO_PROGRESS=]
     --no-installer-metadata   # Skip writing `uv` installer metadata files (e.g., `INSTALLER`, `REQUESTED`, and `direct_url.json`) to site-packages `.dist-info` directories [env: UV_NO_INSTALLER_METADATA=]
@@ -4128,12 +4035,12 @@ module completions {
     [ "only-managed" "managed" "system" "only-system" ]
   }
 
-  def "nu-complete uv pip tree python_fetch" [] {
-    [ "automatic" "manual" "never" ]
-  }
-
   def "nu-complete uv pip tree color" [] {
     [ "auto" "always" "never" ]
+  }
+
+  def "nu-complete uv pip tree tls_ca_store" [] {
+    [ "system" "bundled" ]
   }
 
   # Display the dependency tree for an environment
@@ -4159,7 +4066,7 @@ module completions {
     --exclude-newer: string   # Limit candidate packages to those that were uploaded prior to the given date
     --exclude-newer-package: string # Limit candidate packages for specific packages to those that were uploaded prior to the given date
     --python(-p): string      # The Python interpreter for which packages should be listed.
-    --system                  # List packages in the system Python environment
+    --system                  # List packages in the system Python environment [env: UV_PIP_SYSTEM_PYTHON=]
     --no-system
     --disable-pip-version-check
     --cert: path              # Path to a PEM-encoded CA certificate bundle
@@ -4170,22 +4077,20 @@ module completions {
     --no-managed-python       # Disable use of uv-managed Python versions [env: UV_NO_MANAGED_PYTHON=]
     --allow-python-downloads  # Allow automatically downloading Python when required. [env: "UV_PYTHON_DOWNLOADS=auto"]
     --no-python-downloads     # Disable automatic downloads of Python. [env: "UV_PYTHON_DOWNLOADS=never"]
-    --python-fetch: string@"nu-complete uv pip tree python_fetch" # Deprecated option for configuring automatic Python downloads
     --quiet(-q)               # Use quiet output
     --verbose(-v)             # Use verbose output
     --no-color                # Disable colors
     --color: string@"nu-complete uv pip tree color" # Control the use of color in output
-    --native-tls              # (Deprecated: use `--system-certs` instead.) Whether to load TLS certificates from the platform's native certificate store [env: UV_NATIVE_TLS=]
-    --no-native-tls
-    --system-certs            # Whether to load TLS certificates from the platform's native certificate store [env: UV_SYSTEM_CERTS=]
+    --system-certs            # Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]
     --no-system-certs
+    --tls-ca-store: string@"nu-complete uv pip tree tls_ca_store" # Choose CA stores for TLS [env: UV_TLS_CA_STORE=]
     --offline                 # Disable network access [env: UV_OFFLINE=]
     --no-offline
     --allow-insecure-host: string # Allow insecure connections to a host
     --preview                 # Whether to enable all experimental preview features [env: UV_PREVIEW=]
     --no-preview
     --preview-features: string # Enable experimental preview features
-    --isolated                # Avoid discovering a `pyproject.toml` or `uv.toml` file [env: UV_ISOLATED=]
+    --variants-target: path   # Read the target's supported wheel variant properties from a TOML file
     --show-settings           # Show the resolved settings for the current command
     --no-progress             # Hide all progress outputs [env: UV_NO_PROGRESS=]
     --no-installer-metadata   # Skip writing `uv` installer metadata files (e.g., `INSTALLER`, `REQUESTED`, and `direct_url.json`) to site-packages `.dist-info` directories [env: UV_NO_INSTALLER_METADATA=]
@@ -4203,18 +4108,18 @@ module completions {
     [ "only-managed" "managed" "system" "only-system" ]
   }
 
-  def "nu-complete uv pip check python_fetch" [] {
-    [ "automatic" "manual" "never" ]
-  }
-
   def "nu-complete uv pip check color" [] {
     [ "auto" "always" "never" ]
+  }
+
+  def "nu-complete uv pip check tls_ca_store" [] {
+    [ "system" "bundled" ]
   }
 
   # Verify installed packages have compatible dependencies
   export extern "uv pip check" [
     --python(-p): string      # The Python interpreter for which packages should be checked.
-    --system                  # Check packages in the system Python environment
+    --system                  # Check packages in the system Python environment [env: UV_PIP_SYSTEM_PYTHON=]
     --no-system
     --python-version: string  # The Python version against which packages should be checked
     --python-platform: string@"nu-complete uv pip check python_platform" # The platform for which packages should be checked
@@ -4226,22 +4131,20 @@ module completions {
     --no-managed-python       # Disable use of uv-managed Python versions [env: UV_NO_MANAGED_PYTHON=]
     --allow-python-downloads  # Allow automatically downloading Python when required. [env: "UV_PYTHON_DOWNLOADS=auto"]
     --no-python-downloads     # Disable automatic downloads of Python. [env: "UV_PYTHON_DOWNLOADS=never"]
-    --python-fetch: string@"nu-complete uv pip check python_fetch" # Deprecated option for configuring automatic Python downloads
     --quiet(-q)               # Use quiet output
     --verbose(-v)             # Use verbose output
     --no-color                # Disable colors
     --color: string@"nu-complete uv pip check color" # Control the use of color in output
-    --native-tls              # (Deprecated: use `--system-certs` instead.) Whether to load TLS certificates from the platform's native certificate store [env: UV_NATIVE_TLS=]
-    --no-native-tls
-    --system-certs            # Whether to load TLS certificates from the platform's native certificate store [env: UV_SYSTEM_CERTS=]
+    --system-certs            # Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]
     --no-system-certs
+    --tls-ca-store: string@"nu-complete uv pip check tls_ca_store" # Choose CA stores for TLS [env: UV_TLS_CA_STORE=]
     --offline                 # Disable network access [env: UV_OFFLINE=]
     --no-offline
     --allow-insecure-host: string # Allow insecure connections to a host
     --preview                 # Whether to enable all experimental preview features [env: UV_PREVIEW=]
     --no-preview
     --preview-features: string # Enable experimental preview features
-    --isolated                # Avoid discovering a `pyproject.toml` or `uv.toml` file [env: UV_ISOLATED=]
+    --variants-target: path   # Read the target's supported wheel variant properties from a TOML file
     --show-settings           # Show the resolved settings for the current command
     --no-progress             # Hide all progress outputs [env: UV_NO_PROGRESS=]
     --no-installer-metadata   # Skip writing `uv` installer metadata files (e.g., `INSTALLER`, `REQUESTED`, and `direct_url.json`) to site-packages `.dist-info` directories [env: UV_NO_INSTALLER_METADATA=]
@@ -4255,12 +4158,12 @@ module completions {
     [ "only-managed" "managed" "system" "only-system" ]
   }
 
-  def "nu-complete uv pip debug python_fetch" [] {
-    [ "automatic" "manual" "never" ]
-  }
-
   def "nu-complete uv pip debug color" [] {
     [ "auto" "always" "never" ]
+  }
+
+  def "nu-complete uv pip debug tls_ca_store" [] {
+    [ "system" "bundled" ]
   }
 
   # Display debug information (unsupported)
@@ -4277,22 +4180,20 @@ module completions {
     --no-managed-python       # Disable use of uv-managed Python versions [env: UV_NO_MANAGED_PYTHON=]
     --allow-python-downloads  # Allow automatically downloading Python when required. [env: "UV_PYTHON_DOWNLOADS=auto"]
     --no-python-downloads     # Disable automatic downloads of Python. [env: "UV_PYTHON_DOWNLOADS=never"]
-    --python-fetch: string@"nu-complete uv pip debug python_fetch" # Deprecated option for configuring automatic Python downloads
     --quiet(-q)               # Use quiet output
     --verbose(-v)             # Use verbose output
     --no-color                # Disable colors
     --color: string@"nu-complete uv pip debug color" # Control the use of color in output
-    --native-tls              # (Deprecated: use `--system-certs` instead.) Whether to load TLS certificates from the platform's native certificate store [env: UV_NATIVE_TLS=]
-    --no-native-tls
-    --system-certs            # Whether to load TLS certificates from the platform's native certificate store [env: UV_SYSTEM_CERTS=]
+    --system-certs            # Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]
     --no-system-certs
+    --tls-ca-store: string@"nu-complete uv pip debug tls_ca_store" # Choose CA stores for TLS [env: UV_TLS_CA_STORE=]
     --offline                 # Disable network access [env: UV_OFFLINE=]
     --no-offline
     --allow-insecure-host: string # Allow insecure connections to a host
     --preview                 # Whether to enable all experimental preview features [env: UV_PREVIEW=]
     --no-preview
     --preview-features: string # Enable experimental preview features
-    --isolated                # Avoid discovering a `pyproject.toml` or `uv.toml` file [env: UV_ISOLATED=]
+    --variants-target: path   # Read the target's supported wheel variant properties from a TOML file
     --show-settings           # Show the resolved settings for the current command
     --no-progress             # Hide all progress outputs [env: UV_NO_PROGRESS=]
     --no-installer-metadata   # Skip writing `uv` installer metadata files (e.g., `INSTALLER`, `REQUESTED`, and `direct_url.json`) to site-packages `.dist-info` directories [env: UV_NO_INSTALLER_METADATA=]
@@ -4318,19 +4219,17 @@ module completions {
     [ "only-managed" "managed" "system" "only-system" ]
   }
 
-  def "nu-complete uv venv python_fetch" [] {
-    [ "automatic" "manual" "never" ]
-  }
-
   def "nu-complete uv venv color" [] {
     [ "auto" "always" "never" ]
+  }
+
+  def "nu-complete uv venv tls_ca_store" [] {
+    [ "system" "bundled" ]
   }
 
   # Create a virtual environment
   export extern "uv venv" [
     --python(-p): string      # The Python interpreter to use for the virtual environment.
-    --system                  # Ignore virtual environments when searching for the Python interpreter
-    --no-system               # This flag is included for compatibility only, it has no effect
     --no-project              # Avoid discovering a project or workspace
     --seed                    # Install seed packages (one or more of: `pip`, `setuptools`, and `wheel`) into the virtual environment [env: UV_VENV_SEED=]
     --clear(-c)               # Remove any existing files or directories at the target path [env: UV_VENV_CLEAR=]
@@ -4366,22 +4265,20 @@ module completions {
     --no-managed-python       # Disable use of uv-managed Python versions [env: UV_NO_MANAGED_PYTHON=]
     --allow-python-downloads  # Allow automatically downloading Python when required. [env: "UV_PYTHON_DOWNLOADS=auto"]
     --no-python-downloads     # Disable automatic downloads of Python. [env: "UV_PYTHON_DOWNLOADS=never"]
-    --python-fetch: string@"nu-complete uv venv python_fetch" # Deprecated option for configuring automatic Python downloads
     --quiet(-q)               # Use quiet output
     --verbose(-v)             # Use verbose output
     --no-color                # Disable colors
     --color: string@"nu-complete uv venv color" # Control the use of color in output
-    --native-tls              # (Deprecated: use `--system-certs` instead.) Whether to load TLS certificates from the platform's native certificate store [env: UV_NATIVE_TLS=]
-    --no-native-tls
-    --system-certs            # Whether to load TLS certificates from the platform's native certificate store [env: UV_SYSTEM_CERTS=]
+    --system-certs            # Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]
     --no-system-certs
+    --tls-ca-store: string@"nu-complete uv venv tls_ca_store" # Choose CA stores for TLS [env: UV_TLS_CA_STORE=]
     --offline                 # Disable network access [env: UV_OFFLINE=]
     --no-offline
     --allow-insecure-host: string # Allow insecure connections to a host
     --preview                 # Whether to enable all experimental preview features [env: UV_PREVIEW=]
     --no-preview
     --preview-features: string # Enable experimental preview features
-    --isolated                # Avoid discovering a `pyproject.toml` or `uv.toml` file [env: UV_ISOLATED=]
+    --variants-target: path   # Read the target's supported wheel variant properties from a TOML file
     --show-settings           # Show the resolved settings for the current command
     --no-progress             # Hide all progress outputs [env: UV_NO_PROGRESS=]
     --no-installer-metadata   # Skip writing `uv` installer metadata files (e.g., `INSTALLER`, `REQUESTED`, and `direct_url.json`) to site-packages `.dist-info` directories [env: UV_NO_INSTALLER_METADATA=]
@@ -4420,12 +4317,12 @@ module completions {
     [ "only-managed" "managed" "system" "only-system" ]
   }
 
-  def "nu-complete uv build python_fetch" [] {
-    [ "automatic" "manual" "never" ]
-  }
-
   def "nu-complete uv build color" [] {
     [ "auto" "always" "never" ]
+  }
+
+  def "nu-complete uv build tls_ca_store" [] {
+    [ "system" "bundled" ]
   }
 
   # Build Python packages into source distributions and wheels
@@ -4494,22 +4391,20 @@ module completions {
     --no-managed-python       # Disable use of uv-managed Python versions [env: UV_NO_MANAGED_PYTHON=]
     --allow-python-downloads  # Allow automatically downloading Python when required. [env: "UV_PYTHON_DOWNLOADS=auto"]
     --no-python-downloads     # Disable automatic downloads of Python. [env: "UV_PYTHON_DOWNLOADS=never"]
-    --python-fetch: string@"nu-complete uv build python_fetch" # Deprecated option for configuring automatic Python downloads
     --quiet(-q)               # Use quiet output
     --verbose(-v)             # Use verbose output
     --no-color                # Disable colors
     --color: string@"nu-complete uv build color" # Control the use of color in output
-    --native-tls              # (Deprecated: use `--system-certs` instead.) Whether to load TLS certificates from the platform's native certificate store [env: UV_NATIVE_TLS=]
-    --no-native-tls
-    --system-certs            # Whether to load TLS certificates from the platform's native certificate store [env: UV_SYSTEM_CERTS=]
+    --system-certs            # Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]
     --no-system-certs
+    --tls-ca-store: string@"nu-complete uv build tls_ca_store" # Choose CA stores for TLS [env: UV_TLS_CA_STORE=]
     --offline                 # Disable network access [env: UV_OFFLINE=]
     --no-offline
     --allow-insecure-host: string # Allow insecure connections to a host
     --preview                 # Whether to enable all experimental preview features [env: UV_PREVIEW=]
     --no-preview
     --preview-features: string # Enable experimental preview features
-    --isolated                # Avoid discovering a `pyproject.toml` or `uv.toml` file [env: UV_ISOLATED=]
+    --variants-target: path   # Read the target's supported wheel variant properties from a TOML file
     --show-settings           # Show the resolved settings for the current command
     --no-progress             # Hide all progress outputs [env: UV_NO_PROGRESS=]
     --no-installer-metadata   # Skip writing `uv` installer metadata files (e.g., `INSTALLER`, `REQUESTED`, and `direct_url.json`) to site-packages `.dist-info` directories [env: UV_NO_INSTALLER_METADATA=]
@@ -4536,12 +4431,12 @@ module completions {
     [ "only-managed" "managed" "system" "only-system" ]
   }
 
-  def "nu-complete uv publish python_fetch" [] {
-    [ "automatic" "manual" "never" ]
-  }
-
   def "nu-complete uv publish color" [] {
     [ "auto" "always" "never" ]
+  }
+
+  def "nu-complete uv publish tls_ca_store" [] {
+    [ "system" "bundled" ]
   }
 
   # Upload distributions to an index
@@ -4566,21 +4461,19 @@ module completions {
     --no-managed-python       # Disable use of uv-managed Python versions [env: UV_NO_MANAGED_PYTHON=]
     --allow-python-downloads  # Allow automatically downloading Python when required. [env: "UV_PYTHON_DOWNLOADS=auto"]
     --no-python-downloads     # Disable automatic downloads of Python. [env: "UV_PYTHON_DOWNLOADS=never"]
-    --python-fetch: string@"nu-complete uv publish python_fetch" # Deprecated option for configuring automatic Python downloads
     --quiet(-q)               # Use quiet output
     --verbose(-v)             # Use verbose output
     --no-color                # Disable colors
     --color: string@"nu-complete uv publish color" # Control the use of color in output
-    --native-tls              # (Deprecated: use `--system-certs` instead.) Whether to load TLS certificates from the platform's native certificate store [env: UV_NATIVE_TLS=]
-    --no-native-tls
-    --system-certs            # Whether to load TLS certificates from the platform's native certificate store [env: UV_SYSTEM_CERTS=]
+    --system-certs            # Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]
     --no-system-certs
+    --tls-ca-store: string@"nu-complete uv publish tls_ca_store" # Choose CA stores for TLS [env: UV_TLS_CA_STORE=]
     --no-offline
     --allow-insecure-host: string # Allow insecure connections to a host
     --preview                 # Whether to enable all experimental preview features [env: UV_PREVIEW=]
     --no-preview
     --preview-features: string # Enable experimental preview features
-    --isolated                # Avoid discovering a `pyproject.toml` or `uv.toml` file [env: UV_ISOLATED=]
+    --variants-target: path   # Read the target's supported wheel variant properties from a TOML file
     --show-settings           # Show the resolved settings for the current command
     --no-progress             # Hide all progress outputs [env: UV_NO_PROGRESS=]
     --no-installer-metadata   # Skip writing `uv` installer metadata files (e.g., `INSTALLER`, `REQUESTED`, and `direct_url.json`) to site-packages `.dist-info` directories [env: UV_NO_INSTALLER_METADATA=]
@@ -4595,12 +4488,12 @@ module completions {
     [ "only-managed" "managed" "system" "only-system" ]
   }
 
-  def "nu-complete uv workspace python_fetch" [] {
-    [ "automatic" "manual" "never" ]
-  }
-
   def "nu-complete uv workspace color" [] {
     [ "auto" "always" "never" ]
+  }
+
+  def "nu-complete uv workspace tls_ca_store" [] {
+    [ "system" "bundled" ]
   }
 
   # Inspect uv workspaces
@@ -4612,22 +4505,20 @@ module completions {
     --no-managed-python       # Disable use of uv-managed Python versions [env: UV_NO_MANAGED_PYTHON=]
     --allow-python-downloads  # Allow automatically downloading Python when required. [env: "UV_PYTHON_DOWNLOADS=auto"]
     --no-python-downloads     # Disable automatic downloads of Python. [env: "UV_PYTHON_DOWNLOADS=never"]
-    --python-fetch: string@"nu-complete uv workspace python_fetch" # Deprecated option for configuring automatic Python downloads
     --quiet(-q)               # Use quiet output
     --verbose(-v)             # Use verbose output
     --no-color                # Disable colors
     --color: string@"nu-complete uv workspace color" # Control the use of color in output
-    --native-tls              # (Deprecated: use `--system-certs` instead.) Whether to load TLS certificates from the platform's native certificate store [env: UV_NATIVE_TLS=]
-    --no-native-tls
-    --system-certs            # Whether to load TLS certificates from the platform's native certificate store [env: UV_SYSTEM_CERTS=]
+    --system-certs            # Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]
     --no-system-certs
+    --tls-ca-store: string@"nu-complete uv workspace tls_ca_store" # Choose CA stores for TLS [env: UV_TLS_CA_STORE=]
     --offline                 # Disable network access [env: UV_OFFLINE=]
     --no-offline
     --allow-insecure-host: string # Allow insecure connections to a host
     --preview                 # Whether to enable all experimental preview features [env: UV_PREVIEW=]
     --no-preview
     --preview-features: string # Enable experimental preview features
-    --isolated                # Avoid discovering a `pyproject.toml` or `uv.toml` file [env: UV_ISOLATED=]
+    --variants-target: path   # Read the target's supported wheel variant properties from a TOML file
     --show-settings           # Show the resolved settings for the current command
     --no-progress             # Hide all progress outputs [env: UV_NO_PROGRESS=]
     --no-installer-metadata   # Skip writing `uv` installer metadata files (e.g., `INSTALLER`, `REQUESTED`, and `direct_url.json`) to site-packages `.dist-info` directories [env: UV_NO_INSTALLER_METADATA=]
@@ -4665,12 +4556,12 @@ module completions {
     [ "only-managed" "managed" "system" "only-system" ]
   }
 
-  def "nu-complete uv workspace metadata python_fetch" [] {
-    [ "automatic" "manual" "never" ]
-  }
-
   def "nu-complete uv workspace metadata color" [] {
     [ "auto" "always" "never" ]
+  }
+
+  def "nu-complete uv workspace metadata tls_ca_store" [] {
+    [ "system" "bundled" ]
   }
 
   # View metadata about the current workspace
@@ -4730,22 +4621,20 @@ module completions {
     --no-managed-python       # Disable use of uv-managed Python versions [env: UV_NO_MANAGED_PYTHON=]
     --allow-python-downloads  # Allow automatically downloading Python when required. [env: "UV_PYTHON_DOWNLOADS=auto"]
     --no-python-downloads     # Disable automatic downloads of Python. [env: "UV_PYTHON_DOWNLOADS=never"]
-    --python-fetch: string@"nu-complete uv workspace metadata python_fetch" # Deprecated option for configuring automatic Python downloads
     --quiet(-q)               # Use quiet output
     --verbose(-v)             # Use verbose output
     --no-color                # Disable colors
     --color: string@"nu-complete uv workspace metadata color" # Control the use of color in output
-    --native-tls              # (Deprecated: use `--system-certs` instead.) Whether to load TLS certificates from the platform's native certificate store [env: UV_NATIVE_TLS=]
-    --no-native-tls
-    --system-certs            # Whether to load TLS certificates from the platform's native certificate store [env: UV_SYSTEM_CERTS=]
+    --system-certs            # Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]
     --no-system-certs
+    --tls-ca-store: string@"nu-complete uv workspace metadata tls_ca_store" # Choose CA stores for TLS [env: UV_TLS_CA_STORE=]
     --offline                 # Disable network access [env: UV_OFFLINE=]
     --no-offline
     --allow-insecure-host: string # Allow insecure connections to a host
     --preview                 # Whether to enable all experimental preview features [env: UV_PREVIEW=]
     --no-preview
     --preview-features: string # Enable experimental preview features
-    --isolated                # Avoid discovering a `pyproject.toml` or `uv.toml` file [env: UV_ISOLATED=]
+    --variants-target: path   # Read the target's supported wheel variant properties from a TOML file
     --show-settings           # Show the resolved settings for the current command
     --no-progress             # Hide all progress outputs [env: UV_NO_PROGRESS=]
     --no-installer-metadata   # Skip writing `uv` installer metadata files (e.g., `INSTALLER`, `REQUESTED`, and `direct_url.json`) to site-packages `.dist-info` directories [env: UV_NO_INSTALLER_METADATA=]
@@ -4759,12 +4648,12 @@ module completions {
     [ "only-managed" "managed" "system" "only-system" ]
   }
 
-  def "nu-complete uv workspace dir python_fetch" [] {
-    [ "automatic" "manual" "never" ]
-  }
-
   def "nu-complete uv workspace dir color" [] {
     [ "auto" "always" "never" ]
+  }
+
+  def "nu-complete uv workspace dir tls_ca_store" [] {
+    [ "system" "bundled" ]
   }
 
   # Display the path of a workspace member
@@ -4777,22 +4666,20 @@ module completions {
     --no-managed-python       # Disable use of uv-managed Python versions [env: UV_NO_MANAGED_PYTHON=]
     --allow-python-downloads  # Allow automatically downloading Python when required. [env: "UV_PYTHON_DOWNLOADS=auto"]
     --no-python-downloads     # Disable automatic downloads of Python. [env: "UV_PYTHON_DOWNLOADS=never"]
-    --python-fetch: string@"nu-complete uv workspace dir python_fetch" # Deprecated option for configuring automatic Python downloads
     --quiet(-q)               # Use quiet output
     --verbose(-v)             # Use verbose output
     --no-color                # Disable colors
     --color: string@"nu-complete uv workspace dir color" # Control the use of color in output
-    --native-tls              # (Deprecated: use `--system-certs` instead.) Whether to load TLS certificates from the platform's native certificate store [env: UV_NATIVE_TLS=]
-    --no-native-tls
-    --system-certs            # Whether to load TLS certificates from the platform's native certificate store [env: UV_SYSTEM_CERTS=]
+    --system-certs            # Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]
     --no-system-certs
+    --tls-ca-store: string@"nu-complete uv workspace dir tls_ca_store" # Choose CA stores for TLS [env: UV_TLS_CA_STORE=]
     --offline                 # Disable network access [env: UV_OFFLINE=]
     --no-offline
     --allow-insecure-host: string # Allow insecure connections to a host
     --preview                 # Whether to enable all experimental preview features [env: UV_PREVIEW=]
     --no-preview
     --preview-features: string # Enable experimental preview features
-    --isolated                # Avoid discovering a `pyproject.toml` or `uv.toml` file [env: UV_ISOLATED=]
+    --variants-target: path   # Read the target's supported wheel variant properties from a TOML file
     --show-settings           # Show the resolved settings for the current command
     --no-progress             # Hide all progress outputs [env: UV_NO_PROGRESS=]
     --no-installer-metadata   # Skip writing `uv` installer metadata files (e.g., `INSTALLER`, `REQUESTED`, and `direct_url.json`) to site-packages `.dist-info` directories [env: UV_NO_INSTALLER_METADATA=]
@@ -4806,12 +4693,12 @@ module completions {
     [ "only-managed" "managed" "system" "only-system" ]
   }
 
-  def "nu-complete uv workspace list python_fetch" [] {
-    [ "automatic" "manual" "never" ]
-  }
-
   def "nu-complete uv workspace list color" [] {
     [ "auto" "always" "never" ]
+  }
+
+  def "nu-complete uv workspace list tls_ca_store" [] {
+    [ "system" "bundled" ]
   }
 
   # List the members of a workspace
@@ -4825,22 +4712,20 @@ module completions {
     --no-managed-python       # Disable use of uv-managed Python versions [env: UV_NO_MANAGED_PYTHON=]
     --allow-python-downloads  # Allow automatically downloading Python when required. [env: "UV_PYTHON_DOWNLOADS=auto"]
     --no-python-downloads     # Disable automatic downloads of Python. [env: "UV_PYTHON_DOWNLOADS=never"]
-    --python-fetch: string@"nu-complete uv workspace list python_fetch" # Deprecated option for configuring automatic Python downloads
     --quiet(-q)               # Use quiet output
     --verbose(-v)             # Use verbose output
     --no-color                # Disable colors
     --color: string@"nu-complete uv workspace list color" # Control the use of color in output
-    --native-tls              # (Deprecated: use `--system-certs` instead.) Whether to load TLS certificates from the platform's native certificate store [env: UV_NATIVE_TLS=]
-    --no-native-tls
-    --system-certs            # Whether to load TLS certificates from the platform's native certificate store [env: UV_SYSTEM_CERTS=]
+    --system-certs            # Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]
     --no-system-certs
+    --tls-ca-store: string@"nu-complete uv workspace list tls_ca_store" # Choose CA stores for TLS [env: UV_TLS_CA_STORE=]
     --offline                 # Disable network access [env: UV_OFFLINE=]
     --no-offline
     --allow-insecure-host: string # Allow insecure connections to a host
     --preview                 # Whether to enable all experimental preview features [env: UV_PREVIEW=]
     --no-preview
     --preview-features: string # Enable experimental preview features
-    --isolated                # Avoid discovering a `pyproject.toml` or `uv.toml` file [env: UV_ISOLATED=]
+    --variants-target: path   # Read the target's supported wheel variant properties from a TOML file
     --show-settings           # Show the resolved settings for the current command
     --no-progress             # Hide all progress outputs [env: UV_NO_PROGRESS=]
     --no-installer-metadata   # Skip writing `uv` installer metadata files (e.g., `INSTALLER`, `REQUESTED`, and `direct_url.json`) to site-packages `.dist-info` directories [env: UV_NO_INSTALLER_METADATA=]
@@ -4854,12 +4739,12 @@ module completions {
     [ "only-managed" "managed" "system" "only-system" ]
   }
 
-  def "nu-complete uv build-backend python_fetch" [] {
-    [ "automatic" "manual" "never" ]
-  }
-
   def "nu-complete uv build-backend color" [] {
     [ "auto" "always" "never" ]
+  }
+
+  def "nu-complete uv build-backend tls_ca_store" [] {
+    [ "system" "bundled" ]
   }
 
   # The implementation of the build backend
@@ -4871,22 +4756,20 @@ module completions {
     --no-managed-python       # Disable use of uv-managed Python versions [env: UV_NO_MANAGED_PYTHON=]
     --allow-python-downloads  # Allow automatically downloading Python when required. [env: "UV_PYTHON_DOWNLOADS=auto"]
     --no-python-downloads     # Disable automatic downloads of Python. [env: "UV_PYTHON_DOWNLOADS=never"]
-    --python-fetch: string@"nu-complete uv build-backend python_fetch" # Deprecated option for configuring automatic Python downloads
     --quiet(-q)               # Use quiet output
     --verbose(-v)             # Use verbose output
     --no-color                # Disable colors
     --color: string@"nu-complete uv build-backend color" # Control the use of color in output
-    --native-tls              # (Deprecated: use `--system-certs` instead.) Whether to load TLS certificates from the platform's native certificate store [env: UV_NATIVE_TLS=]
-    --no-native-tls
-    --system-certs            # Whether to load TLS certificates from the platform's native certificate store [env: UV_SYSTEM_CERTS=]
+    --system-certs            # Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]
     --no-system-certs
+    --tls-ca-store: string@"nu-complete uv build-backend tls_ca_store" # Choose CA stores for TLS [env: UV_TLS_CA_STORE=]
     --offline                 # Disable network access [env: UV_OFFLINE=]
     --no-offline
     --allow-insecure-host: string # Allow insecure connections to a host
     --preview                 # Whether to enable all experimental preview features [env: UV_PREVIEW=]
     --no-preview
     --preview-features: string # Enable experimental preview features
-    --isolated                # Avoid discovering a `pyproject.toml` or `uv.toml` file [env: UV_ISOLATED=]
+    --variants-target: path   # Read the target's supported wheel variant properties from a TOML file
     --show-settings           # Show the resolved settings for the current command
     --no-progress             # Hide all progress outputs [env: UV_NO_PROGRESS=]
     --no-installer-metadata   # Skip writing `uv` installer metadata files (e.g., `INSTALLER`, `REQUESTED`, and `direct_url.json`) to site-packages `.dist-info` directories [env: UV_NO_INSTALLER_METADATA=]
@@ -4900,12 +4783,12 @@ module completions {
     [ "only-managed" "managed" "system" "only-system" ]
   }
 
-  def "nu-complete uv build-backend build-sdist python_fetch" [] {
-    [ "automatic" "manual" "never" ]
-  }
-
   def "nu-complete uv build-backend build-sdist color" [] {
     [ "auto" "always" "never" ]
+  }
+
+  def "nu-complete uv build-backend build-sdist tls_ca_store" [] {
+    [ "system" "bundled" ]
   }
 
   # PEP 517 hook `build_sdist`
@@ -4917,22 +4800,20 @@ module completions {
     --no-managed-python       # Disable use of uv-managed Python versions [env: UV_NO_MANAGED_PYTHON=]
     --allow-python-downloads  # Allow automatically downloading Python when required. [env: "UV_PYTHON_DOWNLOADS=auto"]
     --no-python-downloads     # Disable automatic downloads of Python. [env: "UV_PYTHON_DOWNLOADS=never"]
-    --python-fetch: string@"nu-complete uv build-backend build-sdist python_fetch" # Deprecated option for configuring automatic Python downloads
     --quiet(-q)               # Use quiet output
     --verbose(-v)             # Use verbose output
     --no-color                # Disable colors
     --color: string@"nu-complete uv build-backend build-sdist color" # Control the use of color in output
-    --native-tls              # (Deprecated: use `--system-certs` instead.) Whether to load TLS certificates from the platform's native certificate store [env: UV_NATIVE_TLS=]
-    --no-native-tls
-    --system-certs            # Whether to load TLS certificates from the platform's native certificate store [env: UV_SYSTEM_CERTS=]
+    --system-certs            # Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]
     --no-system-certs
+    --tls-ca-store: string@"nu-complete uv build-backend build-sdist tls_ca_store" # Choose CA stores for TLS [env: UV_TLS_CA_STORE=]
     --offline                 # Disable network access [env: UV_OFFLINE=]
     --no-offline
     --allow-insecure-host: string # Allow insecure connections to a host
     --preview                 # Whether to enable all experimental preview features [env: UV_PREVIEW=]
     --no-preview
     --preview-features: string # Enable experimental preview features
-    --isolated                # Avoid discovering a `pyproject.toml` or `uv.toml` file [env: UV_ISOLATED=]
+    --variants-target: path   # Read the target's supported wheel variant properties from a TOML file
     --show-settings           # Show the resolved settings for the current command
     --no-progress             # Hide all progress outputs [env: UV_NO_PROGRESS=]
     --no-installer-metadata   # Skip writing `uv` installer metadata files (e.g., `INSTALLER`, `REQUESTED`, and `direct_url.json`) to site-packages `.dist-info` directories [env: UV_NO_INSTALLER_METADATA=]
@@ -4947,12 +4828,12 @@ module completions {
     [ "only-managed" "managed" "system" "only-system" ]
   }
 
-  def "nu-complete uv build-backend build-wheel python_fetch" [] {
-    [ "automatic" "manual" "never" ]
-  }
-
   def "nu-complete uv build-backend build-wheel color" [] {
     [ "auto" "always" "never" ]
+  }
+
+  def "nu-complete uv build-backend build-wheel tls_ca_store" [] {
+    [ "system" "bundled" ]
   }
 
   # PEP 517 hook `build_wheel`
@@ -4965,22 +4846,20 @@ module completions {
     --no-managed-python       # Disable use of uv-managed Python versions [env: UV_NO_MANAGED_PYTHON=]
     --allow-python-downloads  # Allow automatically downloading Python when required. [env: "UV_PYTHON_DOWNLOADS=auto"]
     --no-python-downloads     # Disable automatic downloads of Python. [env: "UV_PYTHON_DOWNLOADS=never"]
-    --python-fetch: string@"nu-complete uv build-backend build-wheel python_fetch" # Deprecated option for configuring automatic Python downloads
     --quiet(-q)               # Use quiet output
     --verbose(-v)             # Use verbose output
     --no-color                # Disable colors
     --color: string@"nu-complete uv build-backend build-wheel color" # Control the use of color in output
-    --native-tls              # (Deprecated: use `--system-certs` instead.) Whether to load TLS certificates from the platform's native certificate store [env: UV_NATIVE_TLS=]
-    --no-native-tls
-    --system-certs            # Whether to load TLS certificates from the platform's native certificate store [env: UV_SYSTEM_CERTS=]
+    --system-certs            # Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]
     --no-system-certs
+    --tls-ca-store: string@"nu-complete uv build-backend build-wheel tls_ca_store" # Choose CA stores for TLS [env: UV_TLS_CA_STORE=]
     --offline                 # Disable network access [env: UV_OFFLINE=]
     --no-offline
     --allow-insecure-host: string # Allow insecure connections to a host
     --preview                 # Whether to enable all experimental preview features [env: UV_PREVIEW=]
     --no-preview
     --preview-features: string # Enable experimental preview features
-    --isolated                # Avoid discovering a `pyproject.toml` or `uv.toml` file [env: UV_ISOLATED=]
+    --variants-target: path   # Read the target's supported wheel variant properties from a TOML file
     --show-settings           # Show the resolved settings for the current command
     --no-progress             # Hide all progress outputs [env: UV_NO_PROGRESS=]
     --no-installer-metadata   # Skip writing `uv` installer metadata files (e.g., `INSTALLER`, `REQUESTED`, and `direct_url.json`) to site-packages `.dist-info` directories [env: UV_NO_INSTALLER_METADATA=]
@@ -4995,12 +4874,12 @@ module completions {
     [ "only-managed" "managed" "system" "only-system" ]
   }
 
-  def "nu-complete uv build-backend build-editable python_fetch" [] {
-    [ "automatic" "manual" "never" ]
-  }
-
   def "nu-complete uv build-backend build-editable color" [] {
     [ "auto" "always" "never" ]
+  }
+
+  def "nu-complete uv build-backend build-editable tls_ca_store" [] {
+    [ "system" "bundled" ]
   }
 
   # PEP 660 hook `build_editable`
@@ -5013,22 +4892,20 @@ module completions {
     --no-managed-python       # Disable use of uv-managed Python versions [env: UV_NO_MANAGED_PYTHON=]
     --allow-python-downloads  # Allow automatically downloading Python when required. [env: "UV_PYTHON_DOWNLOADS=auto"]
     --no-python-downloads     # Disable automatic downloads of Python. [env: "UV_PYTHON_DOWNLOADS=never"]
-    --python-fetch: string@"nu-complete uv build-backend build-editable python_fetch" # Deprecated option for configuring automatic Python downloads
     --quiet(-q)               # Use quiet output
     --verbose(-v)             # Use verbose output
     --no-color                # Disable colors
     --color: string@"nu-complete uv build-backend build-editable color" # Control the use of color in output
-    --native-tls              # (Deprecated: use `--system-certs` instead.) Whether to load TLS certificates from the platform's native certificate store [env: UV_NATIVE_TLS=]
-    --no-native-tls
-    --system-certs            # Whether to load TLS certificates from the platform's native certificate store [env: UV_SYSTEM_CERTS=]
+    --system-certs            # Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]
     --no-system-certs
+    --tls-ca-store: string@"nu-complete uv build-backend build-editable tls_ca_store" # Choose CA stores for TLS [env: UV_TLS_CA_STORE=]
     --offline                 # Disable network access [env: UV_OFFLINE=]
     --no-offline
     --allow-insecure-host: string # Allow insecure connections to a host
     --preview                 # Whether to enable all experimental preview features [env: UV_PREVIEW=]
     --no-preview
     --preview-features: string # Enable experimental preview features
-    --isolated                # Avoid discovering a `pyproject.toml` or `uv.toml` file [env: UV_ISOLATED=]
+    --variants-target: path   # Read the target's supported wheel variant properties from a TOML file
     --show-settings           # Show the resolved settings for the current command
     --no-progress             # Hide all progress outputs [env: UV_NO_PROGRESS=]
     --no-installer-metadata   # Skip writing `uv` installer metadata files (e.g., `INSTALLER`, `REQUESTED`, and `direct_url.json`) to site-packages `.dist-info` directories [env: UV_NO_INSTALLER_METADATA=]
@@ -5043,12 +4920,12 @@ module completions {
     [ "only-managed" "managed" "system" "only-system" ]
   }
 
-  def "nu-complete uv build-backend get-requires-for-build-sdist python_fetch" [] {
-    [ "automatic" "manual" "never" ]
-  }
-
   def "nu-complete uv build-backend get-requires-for-build-sdist color" [] {
     [ "auto" "always" "never" ]
+  }
+
+  def "nu-complete uv build-backend get-requires-for-build-sdist tls_ca_store" [] {
+    [ "system" "bundled" ]
   }
 
   # PEP 517 hook `get_requires_for_build_sdist`
@@ -5060,22 +4937,20 @@ module completions {
     --no-managed-python       # Disable use of uv-managed Python versions [env: UV_NO_MANAGED_PYTHON=]
     --allow-python-downloads  # Allow automatically downloading Python when required. [env: "UV_PYTHON_DOWNLOADS=auto"]
     --no-python-downloads     # Disable automatic downloads of Python. [env: "UV_PYTHON_DOWNLOADS=never"]
-    --python-fetch: string@"nu-complete uv build-backend get-requires-for-build-sdist python_fetch" # Deprecated option for configuring automatic Python downloads
     --quiet(-q)               # Use quiet output
     --verbose(-v)             # Use verbose output
     --no-color                # Disable colors
     --color: string@"nu-complete uv build-backend get-requires-for-build-sdist color" # Control the use of color in output
-    --native-tls              # (Deprecated: use `--system-certs` instead.) Whether to load TLS certificates from the platform's native certificate store [env: UV_NATIVE_TLS=]
-    --no-native-tls
-    --system-certs            # Whether to load TLS certificates from the platform's native certificate store [env: UV_SYSTEM_CERTS=]
+    --system-certs            # Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]
     --no-system-certs
+    --tls-ca-store: string@"nu-complete uv build-backend get-requires-for-build-sdist tls_ca_store" # Choose CA stores for TLS [env: UV_TLS_CA_STORE=]
     --offline                 # Disable network access [env: UV_OFFLINE=]
     --no-offline
     --allow-insecure-host: string # Allow insecure connections to a host
     --preview                 # Whether to enable all experimental preview features [env: UV_PREVIEW=]
     --no-preview
     --preview-features: string # Enable experimental preview features
-    --isolated                # Avoid discovering a `pyproject.toml` or `uv.toml` file [env: UV_ISOLATED=]
+    --variants-target: path   # Read the target's supported wheel variant properties from a TOML file
     --show-settings           # Show the resolved settings for the current command
     --no-progress             # Hide all progress outputs [env: UV_NO_PROGRESS=]
     --no-installer-metadata   # Skip writing `uv` installer metadata files (e.g., `INSTALLER`, `REQUESTED`, and `direct_url.json`) to site-packages `.dist-info` directories [env: UV_NO_INSTALLER_METADATA=]
@@ -5089,12 +4964,12 @@ module completions {
     [ "only-managed" "managed" "system" "only-system" ]
   }
 
-  def "nu-complete uv build-backend get-requires-for-build-wheel python_fetch" [] {
-    [ "automatic" "manual" "never" ]
-  }
-
   def "nu-complete uv build-backend get-requires-for-build-wheel color" [] {
     [ "auto" "always" "never" ]
+  }
+
+  def "nu-complete uv build-backend get-requires-for-build-wheel tls_ca_store" [] {
+    [ "system" "bundled" ]
   }
 
   # PEP 517 hook `get_requires_for_build_wheel`
@@ -5106,22 +4981,20 @@ module completions {
     --no-managed-python       # Disable use of uv-managed Python versions [env: UV_NO_MANAGED_PYTHON=]
     --allow-python-downloads  # Allow automatically downloading Python when required. [env: "UV_PYTHON_DOWNLOADS=auto"]
     --no-python-downloads     # Disable automatic downloads of Python. [env: "UV_PYTHON_DOWNLOADS=never"]
-    --python-fetch: string@"nu-complete uv build-backend get-requires-for-build-wheel python_fetch" # Deprecated option for configuring automatic Python downloads
     --quiet(-q)               # Use quiet output
     --verbose(-v)             # Use verbose output
     --no-color                # Disable colors
     --color: string@"nu-complete uv build-backend get-requires-for-build-wheel color" # Control the use of color in output
-    --native-tls              # (Deprecated: use `--system-certs` instead.) Whether to load TLS certificates from the platform's native certificate store [env: UV_NATIVE_TLS=]
-    --no-native-tls
-    --system-certs            # Whether to load TLS certificates from the platform's native certificate store [env: UV_SYSTEM_CERTS=]
+    --system-certs            # Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]
     --no-system-certs
+    --tls-ca-store: string@"nu-complete uv build-backend get-requires-for-build-wheel tls_ca_store" # Choose CA stores for TLS [env: UV_TLS_CA_STORE=]
     --offline                 # Disable network access [env: UV_OFFLINE=]
     --no-offline
     --allow-insecure-host: string # Allow insecure connections to a host
     --preview                 # Whether to enable all experimental preview features [env: UV_PREVIEW=]
     --no-preview
     --preview-features: string # Enable experimental preview features
-    --isolated                # Avoid discovering a `pyproject.toml` or `uv.toml` file [env: UV_ISOLATED=]
+    --variants-target: path   # Read the target's supported wheel variant properties from a TOML file
     --show-settings           # Show the resolved settings for the current command
     --no-progress             # Hide all progress outputs [env: UV_NO_PROGRESS=]
     --no-installer-metadata   # Skip writing `uv` installer metadata files (e.g., `INSTALLER`, `REQUESTED`, and `direct_url.json`) to site-packages `.dist-info` directories [env: UV_NO_INSTALLER_METADATA=]
@@ -5135,12 +5008,12 @@ module completions {
     [ "only-managed" "managed" "system" "only-system" ]
   }
 
-  def "nu-complete uv build-backend prepare-metadata-for-build-wheel python_fetch" [] {
-    [ "automatic" "manual" "never" ]
-  }
-
   def "nu-complete uv build-backend prepare-metadata-for-build-wheel color" [] {
     [ "auto" "always" "never" ]
+  }
+
+  def "nu-complete uv build-backend prepare-metadata-for-build-wheel tls_ca_store" [] {
+    [ "system" "bundled" ]
   }
 
   # PEP 517 hook `prepare_metadata_for_build_wheel`
@@ -5152,22 +5025,20 @@ module completions {
     --no-managed-python       # Disable use of uv-managed Python versions [env: UV_NO_MANAGED_PYTHON=]
     --allow-python-downloads  # Allow automatically downloading Python when required. [env: "UV_PYTHON_DOWNLOADS=auto"]
     --no-python-downloads     # Disable automatic downloads of Python. [env: "UV_PYTHON_DOWNLOADS=never"]
-    --python-fetch: string@"nu-complete uv build-backend prepare-metadata-for-build-wheel python_fetch" # Deprecated option for configuring automatic Python downloads
     --quiet(-q)               # Use quiet output
     --verbose(-v)             # Use verbose output
     --no-color                # Disable colors
     --color: string@"nu-complete uv build-backend prepare-metadata-for-build-wheel color" # Control the use of color in output
-    --native-tls              # (Deprecated: use `--system-certs` instead.) Whether to load TLS certificates from the platform's native certificate store [env: UV_NATIVE_TLS=]
-    --no-native-tls
-    --system-certs            # Whether to load TLS certificates from the platform's native certificate store [env: UV_SYSTEM_CERTS=]
+    --system-certs            # Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]
     --no-system-certs
+    --tls-ca-store: string@"nu-complete uv build-backend prepare-metadata-for-build-wheel tls_ca_store" # Choose CA stores for TLS [env: UV_TLS_CA_STORE=]
     --offline                 # Disable network access [env: UV_OFFLINE=]
     --no-offline
     --allow-insecure-host: string # Allow insecure connections to a host
     --preview                 # Whether to enable all experimental preview features [env: UV_PREVIEW=]
     --no-preview
     --preview-features: string # Enable experimental preview features
-    --isolated                # Avoid discovering a `pyproject.toml` or `uv.toml` file [env: UV_ISOLATED=]
+    --variants-target: path   # Read the target's supported wheel variant properties from a TOML file
     --show-settings           # Show the resolved settings for the current command
     --no-progress             # Hide all progress outputs [env: UV_NO_PROGRESS=]
     --no-installer-metadata   # Skip writing `uv` installer metadata files (e.g., `INSTALLER`, `REQUESTED`, and `direct_url.json`) to site-packages `.dist-info` directories [env: UV_NO_INSTALLER_METADATA=]
@@ -5182,12 +5053,12 @@ module completions {
     [ "only-managed" "managed" "system" "only-system" ]
   }
 
-  def "nu-complete uv build-backend get-requires-for-build-editable python_fetch" [] {
-    [ "automatic" "manual" "never" ]
-  }
-
   def "nu-complete uv build-backend get-requires-for-build-editable color" [] {
     [ "auto" "always" "never" ]
+  }
+
+  def "nu-complete uv build-backend get-requires-for-build-editable tls_ca_store" [] {
+    [ "system" "bundled" ]
   }
 
   # PEP 660 hook `get_requires_for_build_editable`
@@ -5199,22 +5070,20 @@ module completions {
     --no-managed-python       # Disable use of uv-managed Python versions [env: UV_NO_MANAGED_PYTHON=]
     --allow-python-downloads  # Allow automatically downloading Python when required. [env: "UV_PYTHON_DOWNLOADS=auto"]
     --no-python-downloads     # Disable automatic downloads of Python. [env: "UV_PYTHON_DOWNLOADS=never"]
-    --python-fetch: string@"nu-complete uv build-backend get-requires-for-build-editable python_fetch" # Deprecated option for configuring automatic Python downloads
     --quiet(-q)               # Use quiet output
     --verbose(-v)             # Use verbose output
     --no-color                # Disable colors
     --color: string@"nu-complete uv build-backend get-requires-for-build-editable color" # Control the use of color in output
-    --native-tls              # (Deprecated: use `--system-certs` instead.) Whether to load TLS certificates from the platform's native certificate store [env: UV_NATIVE_TLS=]
-    --no-native-tls
-    --system-certs            # Whether to load TLS certificates from the platform's native certificate store [env: UV_SYSTEM_CERTS=]
+    --system-certs            # Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]
     --no-system-certs
+    --tls-ca-store: string@"nu-complete uv build-backend get-requires-for-build-editable tls_ca_store" # Choose CA stores for TLS [env: UV_TLS_CA_STORE=]
     --offline                 # Disable network access [env: UV_OFFLINE=]
     --no-offline
     --allow-insecure-host: string # Allow insecure connections to a host
     --preview                 # Whether to enable all experimental preview features [env: UV_PREVIEW=]
     --no-preview
     --preview-features: string # Enable experimental preview features
-    --isolated                # Avoid discovering a `pyproject.toml` or `uv.toml` file [env: UV_ISOLATED=]
+    --variants-target: path   # Read the target's supported wheel variant properties from a TOML file
     --show-settings           # Show the resolved settings for the current command
     --no-progress             # Hide all progress outputs [env: UV_NO_PROGRESS=]
     --no-installer-metadata   # Skip writing `uv` installer metadata files (e.g., `INSTALLER`, `REQUESTED`, and `direct_url.json`) to site-packages `.dist-info` directories [env: UV_NO_INSTALLER_METADATA=]
@@ -5228,12 +5097,12 @@ module completions {
     [ "only-managed" "managed" "system" "only-system" ]
   }
 
-  def "nu-complete uv build-backend prepare-metadata-for-build-editable python_fetch" [] {
-    [ "automatic" "manual" "never" ]
-  }
-
   def "nu-complete uv build-backend prepare-metadata-for-build-editable color" [] {
     [ "auto" "always" "never" ]
+  }
+
+  def "nu-complete uv build-backend prepare-metadata-for-build-editable tls_ca_store" [] {
+    [ "system" "bundled" ]
   }
 
   # PEP 660 hook `prepare_metadata_for_build_editable`
@@ -5245,22 +5114,20 @@ module completions {
     --no-managed-python       # Disable use of uv-managed Python versions [env: UV_NO_MANAGED_PYTHON=]
     --allow-python-downloads  # Allow automatically downloading Python when required. [env: "UV_PYTHON_DOWNLOADS=auto"]
     --no-python-downloads     # Disable automatic downloads of Python. [env: "UV_PYTHON_DOWNLOADS=never"]
-    --python-fetch: string@"nu-complete uv build-backend prepare-metadata-for-build-editable python_fetch" # Deprecated option for configuring automatic Python downloads
     --quiet(-q)               # Use quiet output
     --verbose(-v)             # Use verbose output
     --no-color                # Disable colors
     --color: string@"nu-complete uv build-backend prepare-metadata-for-build-editable color" # Control the use of color in output
-    --native-tls              # (Deprecated: use `--system-certs` instead.) Whether to load TLS certificates from the platform's native certificate store [env: UV_NATIVE_TLS=]
-    --no-native-tls
-    --system-certs            # Whether to load TLS certificates from the platform's native certificate store [env: UV_SYSTEM_CERTS=]
+    --system-certs            # Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]
     --no-system-certs
+    --tls-ca-store: string@"nu-complete uv build-backend prepare-metadata-for-build-editable tls_ca_store" # Choose CA stores for TLS [env: UV_TLS_CA_STORE=]
     --offline                 # Disable network access [env: UV_OFFLINE=]
     --no-offline
     --allow-insecure-host: string # Allow insecure connections to a host
     --preview                 # Whether to enable all experimental preview features [env: UV_PREVIEW=]
     --no-preview
     --preview-features: string # Enable experimental preview features
-    --isolated                # Avoid discovering a `pyproject.toml` or `uv.toml` file [env: UV_ISOLATED=]
+    --variants-target: path   # Read the target's supported wheel variant properties from a TOML file
     --show-settings           # Show the resolved settings for the current command
     --no-progress             # Hide all progress outputs [env: UV_NO_PROGRESS=]
     --no-installer-metadata   # Skip writing `uv` installer metadata files (e.g., `INSTALLER`, `REQUESTED`, and `direct_url.json`) to site-packages `.dist-info` directories [env: UV_NO_INSTALLER_METADATA=]
@@ -5275,12 +5142,12 @@ module completions {
     [ "only-managed" "managed" "system" "only-system" ]
   }
 
-  def "nu-complete uv cache python_fetch" [] {
-    [ "automatic" "manual" "never" ]
-  }
-
   def "nu-complete uv cache color" [] {
     [ "auto" "always" "never" ]
+  }
+
+  def "nu-complete uv cache tls_ca_store" [] {
+    [ "system" "bundled" ]
   }
 
   # Manage uv's cache
@@ -5292,22 +5159,20 @@ module completions {
     --no-managed-python       # Disable use of uv-managed Python versions [env: UV_NO_MANAGED_PYTHON=]
     --allow-python-downloads  # Allow automatically downloading Python when required. [env: "UV_PYTHON_DOWNLOADS=auto"]
     --no-python-downloads     # Disable automatic downloads of Python. [env: "UV_PYTHON_DOWNLOADS=never"]
-    --python-fetch: string@"nu-complete uv cache python_fetch" # Deprecated option for configuring automatic Python downloads
     --quiet(-q)               # Use quiet output
     --verbose(-v)             # Use verbose output
     --no-color                # Disable colors
     --color: string@"nu-complete uv cache color" # Control the use of color in output
-    --native-tls              # (Deprecated: use `--system-certs` instead.) Whether to load TLS certificates from the platform's native certificate store [env: UV_NATIVE_TLS=]
-    --no-native-tls
-    --system-certs            # Whether to load TLS certificates from the platform's native certificate store [env: UV_SYSTEM_CERTS=]
+    --system-certs            # Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]
     --no-system-certs
+    --tls-ca-store: string@"nu-complete uv cache tls_ca_store" # Choose CA stores for TLS [env: UV_TLS_CA_STORE=]
     --offline                 # Disable network access [env: UV_OFFLINE=]
     --no-offline
     --allow-insecure-host: string # Allow insecure connections to a host
     --preview                 # Whether to enable all experimental preview features [env: UV_PREVIEW=]
     --no-preview
     --preview-features: string # Enable experimental preview features
-    --isolated                # Avoid discovering a `pyproject.toml` or `uv.toml` file [env: UV_ISOLATED=]
+    --variants-target: path   # Read the target's supported wheel variant properties from a TOML file
     --show-settings           # Show the resolved settings for the current command
     --no-progress             # Hide all progress outputs [env: UV_NO_PROGRESS=]
     --no-installer-metadata   # Skip writing `uv` installer metadata files (e.g., `INSTALLER`, `REQUESTED`, and `direct_url.json`) to site-packages `.dist-info` directories [env: UV_NO_INSTALLER_METADATA=]
@@ -5321,17 +5186,17 @@ module completions {
     [ "only-managed" "managed" "system" "only-system" ]
   }
 
-  def "nu-complete uv cache clean python_fetch" [] {
-    [ "automatic" "manual" "never" ]
-  }
-
   def "nu-complete uv cache clean color" [] {
     [ "auto" "always" "never" ]
   }
 
+  def "nu-complete uv cache clean tls_ca_store" [] {
+    [ "system" "bundled" ]
+  }
+
   # Clear the cache, removing all entries or those linked to specific packages
   export extern "uv cache clean" [
-    --force                   # Force removal of the cache, ignoring in-use checks
+    --force                   # Proceed without waiting for the cache lock or checking `CACHEDIR.TAG`
     --no-cache(-n)            # Avoid reading from or writing to the cache, instead using a temporary directory for the duration of the operation
     --cache-dir: path         # Path to the cache directory
     --python-preference: string@"nu-complete uv cache clean python_preference"
@@ -5339,22 +5204,20 @@ module completions {
     --no-managed-python       # Disable use of uv-managed Python versions [env: UV_NO_MANAGED_PYTHON=]
     --allow-python-downloads  # Allow automatically downloading Python when required. [env: "UV_PYTHON_DOWNLOADS=auto"]
     --no-python-downloads     # Disable automatic downloads of Python. [env: "UV_PYTHON_DOWNLOADS=never"]
-    --python-fetch: string@"nu-complete uv cache clean python_fetch" # Deprecated option for configuring automatic Python downloads
     --quiet(-q)               # Use quiet output
     --verbose(-v)             # Use verbose output
     --no-color                # Disable colors
     --color: string@"nu-complete uv cache clean color" # Control the use of color in output
-    --native-tls              # (Deprecated: use `--system-certs` instead.) Whether to load TLS certificates from the platform's native certificate store [env: UV_NATIVE_TLS=]
-    --no-native-tls
-    --system-certs            # Whether to load TLS certificates from the platform's native certificate store [env: UV_SYSTEM_CERTS=]
+    --system-certs            # Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]
     --no-system-certs
+    --tls-ca-store: string@"nu-complete uv cache clean tls_ca_store" # Choose CA stores for TLS [env: UV_TLS_CA_STORE=]
     --offline                 # Disable network access [env: UV_OFFLINE=]
     --no-offline
     --allow-insecure-host: string # Allow insecure connections to a host
     --preview                 # Whether to enable all experimental preview features [env: UV_PREVIEW=]
     --no-preview
     --preview-features: string # Enable experimental preview features
-    --isolated                # Avoid discovering a `pyproject.toml` or `uv.toml` file [env: UV_ISOLATED=]
+    --variants-target: path   # Read the target's supported wheel variant properties from a TOML file
     --show-settings           # Show the resolved settings for the current command
     --no-progress             # Hide all progress outputs [env: UV_NO_PROGRESS=]
     --no-installer-metadata   # Skip writing `uv` installer metadata files (e.g., `INSTALLER`, `REQUESTED`, and `direct_url.json`) to site-packages `.dist-info` directories [env: UV_NO_INSTALLER_METADATA=]
@@ -5369,18 +5232,18 @@ module completions {
     [ "only-managed" "managed" "system" "only-system" ]
   }
 
-  def "nu-complete uv cache prune python_fetch" [] {
-    [ "automatic" "manual" "never" ]
-  }
-
   def "nu-complete uv cache prune color" [] {
     [ "auto" "always" "never" ]
+  }
+
+  def "nu-complete uv cache prune tls_ca_store" [] {
+    [ "system" "bundled" ]
   }
 
   # Prune dangling cache entries and cached environments
   export extern "uv cache prune" [
     --ci                      # Optimize the cache for persistence in a continuous integration environment, like GitHub Actions
-    --force                   # Force removal of the cache, ignoring in-use checks
+    --force                   # Proceed without waiting for the cache lock or checking `CACHEDIR.TAG`
     --no-cache(-n)            # Avoid reading from or writing to the cache, instead using a temporary directory for the duration of the operation
     --cache-dir: path         # Path to the cache directory
     --python-preference: string@"nu-complete uv cache prune python_preference"
@@ -5388,22 +5251,20 @@ module completions {
     --no-managed-python       # Disable use of uv-managed Python versions [env: UV_NO_MANAGED_PYTHON=]
     --allow-python-downloads  # Allow automatically downloading Python when required. [env: "UV_PYTHON_DOWNLOADS=auto"]
     --no-python-downloads     # Disable automatic downloads of Python. [env: "UV_PYTHON_DOWNLOADS=never"]
-    --python-fetch: string@"nu-complete uv cache prune python_fetch" # Deprecated option for configuring automatic Python downloads
     --quiet(-q)               # Use quiet output
     --verbose(-v)             # Use verbose output
     --no-color                # Disable colors
     --color: string@"nu-complete uv cache prune color" # Control the use of color in output
-    --native-tls              # (Deprecated: use `--system-certs` instead.) Whether to load TLS certificates from the platform's native certificate store [env: UV_NATIVE_TLS=]
-    --no-native-tls
-    --system-certs            # Whether to load TLS certificates from the platform's native certificate store [env: UV_SYSTEM_CERTS=]
+    --system-certs            # Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]
     --no-system-certs
+    --tls-ca-store: string@"nu-complete uv cache prune tls_ca_store" # Choose CA stores for TLS [env: UV_TLS_CA_STORE=]
     --offline                 # Disable network access [env: UV_OFFLINE=]
     --no-offline
     --allow-insecure-host: string # Allow insecure connections to a host
     --preview                 # Whether to enable all experimental preview features [env: UV_PREVIEW=]
     --no-preview
     --preview-features: string # Enable experimental preview features
-    --isolated                # Avoid discovering a `pyproject.toml` or `uv.toml` file [env: UV_ISOLATED=]
+    --variants-target: path   # Read the target's supported wheel variant properties from a TOML file
     --show-settings           # Show the resolved settings for the current command
     --no-progress             # Hide all progress outputs [env: UV_NO_PROGRESS=]
     --no-installer-metadata   # Skip writing `uv` installer metadata files (e.g., `INSTALLER`, `REQUESTED`, and `direct_url.json`) to site-packages `.dist-info` directories [env: UV_NO_INSTALLER_METADATA=]
@@ -5417,12 +5278,12 @@ module completions {
     [ "only-managed" "managed" "system" "only-system" ]
   }
 
-  def "nu-complete uv cache dir python_fetch" [] {
-    [ "automatic" "manual" "never" ]
-  }
-
   def "nu-complete uv cache dir color" [] {
     [ "auto" "always" "never" ]
+  }
+
+  def "nu-complete uv cache dir tls_ca_store" [] {
+    [ "system" "bundled" ]
   }
 
   # Show the cache directory
@@ -5434,22 +5295,20 @@ module completions {
     --no-managed-python       # Disable use of uv-managed Python versions [env: UV_NO_MANAGED_PYTHON=]
     --allow-python-downloads  # Allow automatically downloading Python when required. [env: "UV_PYTHON_DOWNLOADS=auto"]
     --no-python-downloads     # Disable automatic downloads of Python. [env: "UV_PYTHON_DOWNLOADS=never"]
-    --python-fetch: string@"nu-complete uv cache dir python_fetch" # Deprecated option for configuring automatic Python downloads
     --quiet(-q)               # Use quiet output
     --verbose(-v)             # Use verbose output
     --no-color                # Disable colors
     --color: string@"nu-complete uv cache dir color" # Control the use of color in output
-    --native-tls              # (Deprecated: use `--system-certs` instead.) Whether to load TLS certificates from the platform's native certificate store [env: UV_NATIVE_TLS=]
-    --no-native-tls
-    --system-certs            # Whether to load TLS certificates from the platform's native certificate store [env: UV_SYSTEM_CERTS=]
+    --system-certs            # Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]
     --no-system-certs
+    --tls-ca-store: string@"nu-complete uv cache dir tls_ca_store" # Choose CA stores for TLS [env: UV_TLS_CA_STORE=]
     --offline                 # Disable network access [env: UV_OFFLINE=]
     --no-offline
     --allow-insecure-host: string # Allow insecure connections to a host
     --preview                 # Whether to enable all experimental preview features [env: UV_PREVIEW=]
     --no-preview
     --preview-features: string # Enable experimental preview features
-    --isolated                # Avoid discovering a `pyproject.toml` or `uv.toml` file [env: UV_ISOLATED=]
+    --variants-target: path   # Read the target's supported wheel variant properties from a TOML file
     --show-settings           # Show the resolved settings for the current command
     --no-progress             # Hide all progress outputs [env: UV_NO_PROGRESS=]
     --no-installer-metadata   # Skip writing `uv` installer metadata files (e.g., `INSTALLER`, `REQUESTED`, and `direct_url.json`) to site-packages `.dist-info` directories [env: UV_NO_INSTALLER_METADATA=]
@@ -5467,12 +5326,12 @@ module completions {
     [ "only-managed" "managed" "system" "only-system" ]
   }
 
-  def "nu-complete uv cache size python_fetch" [] {
-    [ "automatic" "manual" "never" ]
-  }
-
   def "nu-complete uv cache size color" [] {
     [ "auto" "always" "never" ]
+  }
+
+  def "nu-complete uv cache size tls_ca_store" [] {
+    [ "system" "bundled" ]
   }
 
   # Show the cache size
@@ -5486,22 +5345,20 @@ module completions {
     --no-managed-python       # Disable use of uv-managed Python versions [env: UV_NO_MANAGED_PYTHON=]
     --allow-python-downloads  # Allow automatically downloading Python when required. [env: "UV_PYTHON_DOWNLOADS=auto"]
     --no-python-downloads     # Disable automatic downloads of Python. [env: "UV_PYTHON_DOWNLOADS=never"]
-    --python-fetch: string@"nu-complete uv cache size python_fetch" # Deprecated option for configuring automatic Python downloads
     --quiet(-q)               # Use quiet output
     --verbose(-v)             # Use verbose output
     --no-color                # Disable colors
     --color: string@"nu-complete uv cache size color" # Control the use of color in output
-    --native-tls              # (Deprecated: use `--system-certs` instead.) Whether to load TLS certificates from the platform's native certificate store [env: UV_NATIVE_TLS=]
-    --no-native-tls
-    --system-certs            # Whether to load TLS certificates from the platform's native certificate store [env: UV_SYSTEM_CERTS=]
+    --system-certs            # Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]
     --no-system-certs
+    --tls-ca-store: string@"nu-complete uv cache size tls_ca_store" # Choose CA stores for TLS [env: UV_TLS_CA_STORE=]
     --offline                 # Disable network access [env: UV_OFFLINE=]
     --no-offline
     --allow-insecure-host: string # Allow insecure connections to a host
     --preview                 # Whether to enable all experimental preview features [env: UV_PREVIEW=]
     --no-preview
     --preview-features: string # Enable experimental preview features
-    --isolated                # Avoid discovering a `pyproject.toml` or `uv.toml` file [env: UV_ISOLATED=]
+    --variants-target: path   # Read the target's supported wheel variant properties from a TOML file
     --show-settings           # Show the resolved settings for the current command
     --no-progress             # Hide all progress outputs [env: UV_NO_PROGRESS=]
     --no-installer-metadata   # Skip writing `uv` installer metadata files (e.g., `INSTALLER`, `REQUESTED`, and `direct_url.json`) to site-packages `.dist-info` directories [env: UV_NO_INSTALLER_METADATA=]
@@ -5515,12 +5372,12 @@ module completions {
     [ "only-managed" "managed" "system" "only-system" ]
   }
 
-  def "nu-complete uv self python_fetch" [] {
-    [ "automatic" "manual" "never" ]
-  }
-
   def "nu-complete uv self color" [] {
     [ "auto" "always" "never" ]
+  }
+
+  def "nu-complete uv self tls_ca_store" [] {
+    [ "system" "bundled" ]
   }
 
   # Manage the uv executable
@@ -5532,22 +5389,20 @@ module completions {
     --no-managed-python       # Disable use of uv-managed Python versions [env: UV_NO_MANAGED_PYTHON=]
     --allow-python-downloads  # Allow automatically downloading Python when required. [env: "UV_PYTHON_DOWNLOADS=auto"]
     --no-python-downloads     # Disable automatic downloads of Python. [env: "UV_PYTHON_DOWNLOADS=never"]
-    --python-fetch: string@"nu-complete uv self python_fetch" # Deprecated option for configuring automatic Python downloads
     --quiet(-q)               # Use quiet output
     --verbose(-v)             # Use verbose output
     --no-color                # Disable colors
     --color: string@"nu-complete uv self color" # Control the use of color in output
-    --native-tls              # (Deprecated: use `--system-certs` instead.) Whether to load TLS certificates from the platform's native certificate store [env: UV_NATIVE_TLS=]
-    --no-native-tls
-    --system-certs            # Whether to load TLS certificates from the platform's native certificate store [env: UV_SYSTEM_CERTS=]
+    --system-certs            # Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]
     --no-system-certs
+    --tls-ca-store: string@"nu-complete uv self tls_ca_store" # Choose CA stores for TLS [env: UV_TLS_CA_STORE=]
     --offline                 # Disable network access [env: UV_OFFLINE=]
     --no-offline
     --allow-insecure-host: string # Allow insecure connections to a host
     --preview                 # Whether to enable all experimental preview features [env: UV_PREVIEW=]
     --no-preview
     --preview-features: string # Enable experimental preview features
-    --isolated                # Avoid discovering a `pyproject.toml` or `uv.toml` file [env: UV_ISOLATED=]
+    --variants-target: path   # Read the target's supported wheel variant properties from a TOML file
     --show-settings           # Show the resolved settings for the current command
     --no-progress             # Hide all progress outputs [env: UV_NO_PROGRESS=]
     --no-installer-metadata   # Skip writing `uv` installer metadata files (e.g., `INSTALLER`, `REQUESTED`, and `direct_url.json`) to site-packages `.dist-info` directories [env: UV_NO_INSTALLER_METADATA=]
@@ -5561,12 +5416,12 @@ module completions {
     [ "only-managed" "managed" "system" "only-system" ]
   }
 
-  def "nu-complete uv self update python_fetch" [] {
-    [ "automatic" "manual" "never" ]
-  }
-
   def "nu-complete uv self update color" [] {
     [ "auto" "always" "never" ]
+  }
+
+  def "nu-complete uv self update tls_ca_store" [] {
+    [ "system" "bundled" ]
   }
 
   # Update uv
@@ -5580,22 +5435,20 @@ module completions {
     --no-managed-python       # Disable use of uv-managed Python versions [env: UV_NO_MANAGED_PYTHON=]
     --allow-python-downloads  # Allow automatically downloading Python when required. [env: "UV_PYTHON_DOWNLOADS=auto"]
     --no-python-downloads     # Disable automatic downloads of Python. [env: "UV_PYTHON_DOWNLOADS=never"]
-    --python-fetch: string@"nu-complete uv self update python_fetch" # Deprecated option for configuring automatic Python downloads
     --quiet(-q)               # Use quiet output
     --verbose(-v)             # Use verbose output
     --no-color                # Disable colors
     --color: string@"nu-complete uv self update color" # Control the use of color in output
-    --native-tls              # (Deprecated: use `--system-certs` instead.) Whether to load TLS certificates from the platform's native certificate store [env: UV_NATIVE_TLS=]
-    --no-native-tls
-    --system-certs            # Whether to load TLS certificates from the platform's native certificate store [env: UV_SYSTEM_CERTS=]
+    --system-certs            # Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]
     --no-system-certs
+    --tls-ca-store: string@"nu-complete uv self update tls_ca_store" # Choose CA stores for TLS [env: UV_TLS_CA_STORE=]
     --offline                 # Disable network access [env: UV_OFFLINE=]
     --no-offline
     --allow-insecure-host: string # Allow insecure connections to a host
     --preview                 # Whether to enable all experimental preview features [env: UV_PREVIEW=]
     --no-preview
     --preview-features: string # Enable experimental preview features
-    --isolated                # Avoid discovering a `pyproject.toml` or `uv.toml` file [env: UV_ISOLATED=]
+    --variants-target: path   # Read the target's supported wheel variant properties from a TOML file
     --show-settings           # Show the resolved settings for the current command
     --no-progress             # Hide all progress outputs [env: UV_NO_PROGRESS=]
     --no-installer-metadata   # Skip writing `uv` installer metadata files (e.g., `INSTALLER`, `REQUESTED`, and `direct_url.json`) to site-packages `.dist-info` directories [env: UV_NO_INSTALLER_METADATA=]
@@ -5614,12 +5467,12 @@ module completions {
     [ "only-managed" "managed" "system" "only-system" ]
   }
 
-  def "nu-complete uv self version python_fetch" [] {
-    [ "automatic" "manual" "never" ]
-  }
-
   def "nu-complete uv self version color" [] {
     [ "auto" "always" "never" ]
+  }
+
+  def "nu-complete uv self version tls_ca_store" [] {
+    [ "system" "bundled" ]
   }
 
   # Display uv's version
@@ -5633,22 +5486,20 @@ module completions {
     --no-managed-python       # Disable use of uv-managed Python versions [env: UV_NO_MANAGED_PYTHON=]
     --allow-python-downloads  # Allow automatically downloading Python when required. [env: "UV_PYTHON_DOWNLOADS=auto"]
     --no-python-downloads     # Disable automatic downloads of Python. [env: "UV_PYTHON_DOWNLOADS=never"]
-    --python-fetch: string@"nu-complete uv self version python_fetch" # Deprecated option for configuring automatic Python downloads
     --quiet(-q)               # Use quiet output
     --verbose(-v)             # Use verbose output
     --no-color                # Disable colors
     --color: string@"nu-complete uv self version color" # Control the use of color in output
-    --native-tls              # (Deprecated: use `--system-certs` instead.) Whether to load TLS certificates from the platform's native certificate store [env: UV_NATIVE_TLS=]
-    --no-native-tls
-    --system-certs            # Whether to load TLS certificates from the platform's native certificate store [env: UV_SYSTEM_CERTS=]
+    --system-certs            # Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]
     --no-system-certs
+    --tls-ca-store: string@"nu-complete uv self version tls_ca_store" # Choose CA stores for TLS [env: UV_TLS_CA_STORE=]
     --offline                 # Disable network access [env: UV_OFFLINE=]
     --no-offline
     --allow-insecure-host: string # Allow insecure connections to a host
     --preview                 # Whether to enable all experimental preview features [env: UV_PREVIEW=]
     --no-preview
     --preview-features: string # Enable experimental preview features
-    --isolated                # Avoid discovering a `pyproject.toml` or `uv.toml` file [env: UV_ISOLATED=]
+    --variants-target: path   # Read the target's supported wheel variant properties from a TOML file
     --show-settings           # Show the resolved settings for the current command
     --no-progress             # Hide all progress outputs [env: UV_NO_PROGRESS=]
     --no-installer-metadata   # Skip writing `uv` installer metadata files (e.g., `INSTALLER`, `REQUESTED`, and `direct_url.json`) to site-packages `.dist-info` directories [env: UV_NO_INSTALLER_METADATA=]
@@ -5662,17 +5513,17 @@ module completions {
     [ "only-managed" "managed" "system" "only-system" ]
   }
 
-  def "nu-complete uv clean python_fetch" [] {
-    [ "automatic" "manual" "never" ]
-  }
-
   def "nu-complete uv clean color" [] {
     [ "auto" "always" "never" ]
   }
 
+  def "nu-complete uv clean tls_ca_store" [] {
+    [ "system" "bundled" ]
+  }
+
   # Clear the cache, removing all entries or those linked to specific packages
   export extern "uv clean" [
-    --force                   # Force removal of the cache, ignoring in-use checks
+    --force                   # Proceed without waiting for the cache lock or checking `CACHEDIR.TAG`
     --no-cache(-n)            # Avoid reading from or writing to the cache, instead using a temporary directory for the duration of the operation
     --cache-dir: path         # Path to the cache directory
     --python-preference: string@"nu-complete uv clean python_preference"
@@ -5680,22 +5531,20 @@ module completions {
     --no-managed-python       # Disable use of uv-managed Python versions [env: UV_NO_MANAGED_PYTHON=]
     --allow-python-downloads  # Allow automatically downloading Python when required. [env: "UV_PYTHON_DOWNLOADS=auto"]
     --no-python-downloads     # Disable automatic downloads of Python. [env: "UV_PYTHON_DOWNLOADS=never"]
-    --python-fetch: string@"nu-complete uv clean python_fetch" # Deprecated option for configuring automatic Python downloads
     --quiet(-q)               # Use quiet output
     --verbose(-v)             # Use verbose output
     --no-color                # Disable colors
     --color: string@"nu-complete uv clean color" # Control the use of color in output
-    --native-tls              # (Deprecated: use `--system-certs` instead.) Whether to load TLS certificates from the platform's native certificate store [env: UV_NATIVE_TLS=]
-    --no-native-tls
-    --system-certs            # Whether to load TLS certificates from the platform's native certificate store [env: UV_SYSTEM_CERTS=]
+    --system-certs            # Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]
     --no-system-certs
+    --tls-ca-store: string@"nu-complete uv clean tls_ca_store" # Choose CA stores for TLS [env: UV_TLS_CA_STORE=]
     --offline                 # Disable network access [env: UV_OFFLINE=]
     --no-offline
     --allow-insecure-host: string # Allow insecure connections to a host
     --preview                 # Whether to enable all experimental preview features [env: UV_PREVIEW=]
     --no-preview
     --preview-features: string # Enable experimental preview features
-    --isolated                # Avoid discovering a `pyproject.toml` or `uv.toml` file [env: UV_ISOLATED=]
+    --variants-target: path   # Read the target's supported wheel variant properties from a TOML file
     --show-settings           # Show the resolved settings for the current command
     --no-progress             # Hide all progress outputs [env: UV_NO_PROGRESS=]
     --no-installer-metadata   # Skip writing `uv` installer metadata files (e.g., `INSTALLER`, `REQUESTED`, and `direct_url.json`) to site-packages `.dist-info` directories [env: UV_NO_INSTALLER_METADATA=]
@@ -5718,8 +5567,8 @@ module completions {
     [ "auto" "always" "never" ]
   }
 
-  def "nu-complete uv generate-shell-completion python_fetch" [] {
-    [ "automatic" "manual" "never" ]
+  def "nu-complete uv generate-shell-completion tls_ca_store" [] {
+    [ "system" "bundled" ]
   }
 
   # Generate shell completion
@@ -5731,7 +5580,6 @@ module completions {
     --quiet(-q)
     --verbose(-v)
     --color: string@"nu-complete uv generate-shell-completion color"
-    --native-tls
     --offline
     --no-progress
     --config-file: path
@@ -5740,17 +5588,16 @@ module completions {
     --managed-python          # Require use of uv-managed Python versions [env: UV_MANAGED_PYTHON=]
     --no-managed-python       # Disable use of uv-managed Python versions [env: UV_NO_MANAGED_PYTHON=]
     --allow-python-downloads  # Allow automatically downloading Python when required. [env: "UV_PYTHON_DOWNLOADS=auto"]
-    --python-fetch: string@"nu-complete uv generate-shell-completion python_fetch" # Deprecated option for configuring automatic Python downloads
     --no-color                # Disable colors
-    --no-native-tls
-    --system-certs            # Whether to load TLS certificates from the platform's native certificate store [env: UV_SYSTEM_CERTS=]
+    --system-certs            # Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]
     --no-system-certs
+    --tls-ca-store: string@"nu-complete uv generate-shell-completion tls_ca_store" # Choose CA stores for TLS [env: UV_TLS_CA_STORE=]
     --no-offline
     --allow-insecure-host: string # Allow insecure connections to a host
     --preview                 # Whether to enable all experimental preview features [env: UV_PREVIEW=]
     --no-preview
     --preview-features: string # Enable experimental preview features
-    --isolated                # Avoid discovering a `pyproject.toml` or `uv.toml` file [env: UV_ISOLATED=]
+    --variants-target: path   # Read the target's supported wheel variant properties from a TOML file
     --show-settings           # Show the resolved settings for the current command
     --no-installer-metadata   # Skip writing `uv` installer metadata files (e.g., `INSTALLER`, `REQUESTED`, and `direct_url.json`) to site-packages `.dist-info` directories [env: UV_NO_INSTALLER_METADATA=]
     --directory: path         # Change to the given directory prior to running the command
@@ -5762,12 +5609,12 @@ module completions {
     [ "only-managed" "managed" "system" "only-system" ]
   }
 
-  def "nu-complete uv help python_fetch" [] {
-    [ "automatic" "manual" "never" ]
-  }
-
   def "nu-complete uv help color" [] {
     [ "auto" "always" "never" ]
+  }
+
+  def "nu-complete uv help tls_ca_store" [] {
+    [ "system" "bundled" ]
   }
 
   # Display documentation for a command
@@ -5780,22 +5627,20 @@ module completions {
     --no-managed-python       # Disable use of uv-managed Python versions [env: UV_NO_MANAGED_PYTHON=]
     --allow-python-downloads  # Allow automatically downloading Python when required. [env: "UV_PYTHON_DOWNLOADS=auto"]
     --no-python-downloads     # Disable automatic downloads of Python. [env: "UV_PYTHON_DOWNLOADS=never"]
-    --python-fetch: string@"nu-complete uv help python_fetch" # Deprecated option for configuring automatic Python downloads
     --quiet(-q)               # Use quiet output
     --verbose(-v)             # Use verbose output
     --no-color                # Disable colors
     --color: string@"nu-complete uv help color" # Control the use of color in output
-    --native-tls              # (Deprecated: use `--system-certs` instead.) Whether to load TLS certificates from the platform's native certificate store [env: UV_NATIVE_TLS=]
-    --no-native-tls
-    --system-certs            # Whether to load TLS certificates from the platform's native certificate store [env: UV_SYSTEM_CERTS=]
+    --system-certs            # Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]
     --no-system-certs
+    --tls-ca-store: string@"nu-complete uv help tls_ca_store" # Choose CA stores for TLS [env: UV_TLS_CA_STORE=]
     --offline                 # Disable network access [env: UV_OFFLINE=]
     --no-offline
     --allow-insecure-host: string # Allow insecure connections to a host
     --preview                 # Whether to enable all experimental preview features [env: UV_PREVIEW=]
     --no-preview
     --preview-features: string # Enable experimental preview features
-    --isolated                # Avoid discovering a `pyproject.toml` or `uv.toml` file [env: UV_ISOLATED=]
+    --variants-target: path   # Read the target's supported wheel variant properties from a TOML file
     --show-settings           # Show the resolved settings for the current command
     --no-progress             # Hide all progress outputs [env: UV_NO_PROGRESS=]
     --no-installer-metadata   # Skip writing `uv` installer metadata files (e.g., `INSTALLER`, `REQUESTED`, and `direct_url.json`) to site-packages `.dist-info` directories [env: UV_NO_INSTALLER_METADATA=]
