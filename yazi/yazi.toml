@@ -1,2 +1,2 @@
 [opener]
-edit = [{ run = "hx %s", block = true }]
+edit = [{ run = "helix %s", block = true }]
