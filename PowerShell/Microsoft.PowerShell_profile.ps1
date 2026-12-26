@@ -22,11 +22,13 @@ Register-ArgumentCompleter -Native -CommandName winget -ScriptBlock {
 
 Set-PSReadLineOption -PredictionSource HistoryAndPlugin
 Set-PSReadLineKeyHandler -Chord Tab -Function MenuComplete
-Set-PSReadLineKeyHandler -Key UpArrow -ScriptBlock {
+Set-PSReadLineKeyHandler -Chord UpArrow -ScriptBlock {
     [Microsoft.PowerShell.PSConsoleReadLine]::HistorySearchBackward()
     [Microsoft.PowerShell.PSConsoleReadLine]::EndOfLine()
 }
-Set-PSReadLineKeyHandler -Key DownArrow -ScriptBlock {
+Set-PSReadLineKeyHandler -Chord DownArrow -ScriptBlock {
     [Microsoft.PowerShell.PSConsoleReadLine]::HistorySearchForward()
     [Microsoft.PowerShell.PSConsoleReadLine]::EndOfLine()
 }
+Set-PSReadLineOption -Colors @{ "Selection" = "`e[7m" }
+carapace _carapace | Out-String | Invoke-Expression
